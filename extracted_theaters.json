@@ -1,42 +1,155 @@
 [
   {
     "theaterName": "INOX Megaplex Phoenix Mall of the Millennium Wakad",
-    "totalShowtimes": 2,
+    "totalShowtimes": 30,
     "showtimes": [
       {
-        "time": "02:35 PM",
+        "time": "09:00 AM, Atmos",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       },
       {
-        "time": "08:00 PM, INSIGNIA",
-        "status": "Available",
-        "priceEstimate": "₹200 - ₹350"
-      }
-    ]
-  },
-  {
-    "theaterName": "E-SQUARE: Xion Mall, Hinjawadi",
-    "totalShowtimes": 1,
-    "showtimes": [
-      {
-        "time": "11:00 PM",
-        "status": "Available",
-        "priceEstimate": "₹200 - ₹350"
-      }
-    ]
-  },
-  {
-    "theaterName": "Cinepolis: Seasons Mall, Pune",
-    "totalShowtimes": 2,
-    "showtimes": [
-      {
-        "time": "10:00 AM, QSC 7.1",
+        "time": "09:45 AM",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       },
       {
-        "time": "03:30 PM, QSC 7.1",
+        "time": "10:15 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:45 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:15 AM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:45 AM, INSIGNIA",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:15 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:20 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:50 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:20 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:50 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:20 PM, INSIGNIA",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:35 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:50 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "04:55 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:25 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:55 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:25 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:55 PM, INSIGNIA",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:10 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:25 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:40 PM, INSIGNIA",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:30 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:00 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 PM, INSIGNIA",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:45 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:00 PM, Atmos",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }
@@ -44,15 +157,181 @@
   },
   {
     "theaterName": "City Pride: Kothrud",
-    "totalShowtimes": 2,
+    "totalShowtimes": 14,
     "showtimes": [
+      {
+        "time": "09:00 AM, 4K DOLBY",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 AM, ELEGANZA",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:15 AM, 4K DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:20 PM, 4K DOLBY",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:45 PM, ELEGANZA",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:45 PM, 4K DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:40 PM, 4K DOLBY",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:00 PM, ELEGANZA",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:15 PM, 4K DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:05 PM, 4K DOLBY",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:15 PM, ELEGANZA",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:45 PM, 4K DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 PM, 4K DOLBY",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      }
+    ]
+  },
+  {
+    "theaterName": "E-SQUARE: Xion Mall, Hinjawadi",
+    "totalShowtimes": 20,
+    "showtimes": [
+      {
+        "time": "10:00 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:00 AM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:30 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:30 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:30 PM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
       {
         "time": "03:00 PM",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       },
       {
-        "time": "11:00 PM",
+        "time": "03:30 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:30 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:00 PM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:30 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:30 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 PM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 PM",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }
@@ -60,10 +339,201 @@
   },
   {
     "theaterName": "PVR: Phoenix Market City, Pune",
-    "totalShowtimes": 1,
+    "totalShowtimes": 20,
     "showtimes": [
       {
-        "time": "01:55 PM, GOLD",
+        "time": "09:00 AM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:15 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:15 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:45 AM, GOLD",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:15 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:50 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:50 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:20 PM, GOLD",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:50 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:25 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:25 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:55 PM, GOLD",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:25 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:00 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 PM, GOLD",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:45 PM, GOLD",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:00 PM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      }
+    ]
+  },
+  {
+    "theaterName": "Cinepolis: Seasons Mall, Pune",
+    "totalShowtimes": 18,
+    "showtimes": [
+      {
+        "time": "09:00 AM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 AM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:00 AM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:35 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:15 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:20 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:25 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "04:05 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "04:45 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:15 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:50 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:35 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:15 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:40 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:15 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:40 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:05 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:45 PM, QSC 7.1",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }
@@ -71,21 +541,70 @@
   },
   {
     "theaterName": "Abhiruchi City Pride: Sinhagad Road",
-    "totalShowtimes": 1,
+    "totalShowtimes": 13,
     "showtimes": [
       {
-        "time": "08:15 PM, DOLBY 7.1",
+        "time": "09:30 AM, DOLBY 7.1",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
-      }
-    ]
-  },
-  {
-    "theaterName": "City Pride, Nyati Plaza: Kharadi",
-    "totalShowtimes": 1,
-    "showtimes": [
+      },
       {
-        "time": "06:45 PM, QSC 7.1 RECLINER",
+        "time": "10:45 AM, ELEGANZA ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:45 AM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:45 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:00 PM, ELEGANZA ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:00 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "04:00 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:15 PM, ELEGANZA ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:15 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:15 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:30 PM, ELEGANZA ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 PM, DOLBY 7.1",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }
@@ -93,32 +612,80 @@
   },
   {
     "theaterName": "INOX: Elpro City Square, Chinchwad",
-    "totalShowtimes": 1,
-    "showtimes": [
-      {
-        "time": "09:15 AM",
-        "status": "Available",
-        "priceEstimate": "₹200 - ₹350"
-      }
-    ]
-  },
-  {
-    "theaterName": "City Pride: Satara Road",
-    "totalShowtimes": 1,
-    "showtimes": [
-      {
-        "time": "09:30 AM",
-        "status": "Available",
-        "priceEstimate": "₹200 - ₹350"
-      }
-    ]
-  },
-  {
-    "theaterName": "PVR: Icon, The Pavillion Pune",
-    "totalShowtimes": 1,
+    "totalShowtimes": 15,
     "showtimes": [
       {
         "time": "09:00 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:40 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:15 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:15 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:10 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:45 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:45 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "04:45 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:20 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:50 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:20 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:20 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:55 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:55 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:55 PM",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }
@@ -126,74 +693,420 @@
   },
   {
     "theaterName": "MovieMax: Amanora Town Centre, Pune(Now Renovated)",
-    "totalShowtimes": 1,
+    "totalShowtimes": 18,
     "showtimes": [
       {
-        "time": "08:40 PM, Edition-All Recliner",
+        "time": "08:30 AM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 AM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:00 AM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:55 AM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:00 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:30 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:30 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "04:30 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:00 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:30 PM, Edition-All Recliner",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:55 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:00 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:00 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:30 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:00 PM, Edition-All Recliner",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 PM, LASER & 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:30 PM, LASER & 7.1",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }
     ]
   },
   {
-    "theaterName": "City Pride Royal Cinemas: Rahatani",
-    "totalShowtimes": 1,
+    "theaterName": "Cinepolis: Nexus WESTEND Mall Aundh, Pune",
+    "totalShowtimes": 13,
     "showtimes": [
       {
-        "time": "10:45 PM",
+        "time": "09:00 AM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:00 AM, ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:00 AM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:15 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:10 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:35 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:45 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:10 PM, ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:10 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:15 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:50 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:05 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:45 PM, DOLBY 7.1",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }
     ]
   },
   {
-    "theaterName": "PVR: Grand Highstreet Mall, Hinjawadi",
-    "totalShowtimes": 1,
+    "theaterName": "E-SQUARE: VJ Happiness Street, Hinjawadi",
+    "totalShowtimes": 13,
     "showtimes": [
       {
-        "time": "01:50 PM",
+        "time": "10:00 AM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:00 AM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:00 PM, EPIQ ATMOS 64 CH",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:30 PM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:30 PM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:30 PM, EPIQ ATMOS 64 CH",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:00 PM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:00 PM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:00 PM, EPIQ ATMOS 64 CH",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:30 PM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 PM, DOLBY ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:00 PM, DOLBY 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 PM, EPIQ ATMOS 64 CH",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }
     ]
   },
   {
-    "theaterName": "Miraj Cinemas: Spine City Mall, Pune",
-    "totalShowtimes": 3,
+    "theaterName": "City Pride, Nyati Plaza: Kharadi",
+    "totalShowtimes": 12,
     "showtimes": [
       {
-        "time": "09:30 AM",
+        "time": "09:00 AM, DOLBY ATMOS 4K LASER",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       },
       {
-        "time": "12:30 PM",
+        "time": "10:30 AM, QSC 7.1",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       },
       {
-        "time": "06:15 PM",
+        "time": "12:20 PM, DOLBY ATMOS 4K LASER",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "01:50 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:45 PM, QSC 7.1 RECLINER",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:45 PM, DOLBY ATMOS 4K LASER",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:15 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:15 PM, QSC 7.1 RECLINER",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:15 PM, DOLBY ATMOS 4K LASER",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "08:45 PM, QSC 7.1",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:45 PM, QSC 7.1 RECLINER",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:45 PM, DOLBY ATMOS 4K LASER",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }
     ]
   },
   {
-    "theaterName": "City Pride: Mangala Cinema",
-    "totalShowtimes": 3,
+    "theaterName": "Vishal Cinemaas: Pimpri",
+    "totalShowtimes": 6,
     "showtimes": [
       {
-        "time": "10:15 AM",
+        "time": "09:00 AM, DOLBY 950",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       },
       {
-        "time": "04:45 PM, Newly Opened",
+        "time": "12:00 PM, ATMOS",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       },
       {
-        "time": "10:30 PM, Newly Opened",
+        "time": "03:30 PM, ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:00 PM, ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 PM, DOLBY 950",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 PM, ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      }
+    ]
+  },
+  {
+    "theaterName": "PVR: Icon, The Pavillion Pune",
+    "totalShowtimes": 15,
+    "showtimes": [
+      {
+        "time": "09:00 AM, ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:30 AM, Atmos",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:30 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:30 AM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "12:30 PM, ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "02:05 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "03:05 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "04:05 PM, ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "05:40 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "06:40 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:10 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "07:40 PM, ATMOS",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "09:15 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "10:15 PM",
+        "status": "Available",
+        "priceEstimate": "₹200 - ₹350"
+      },
+      {
+        "time": "11:15 PM, ATMOS",
         "status": "Available",
         "priceEstimate": "₹200 - ₹350"
       }

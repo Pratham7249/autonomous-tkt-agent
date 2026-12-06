@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-10-25T21:13:08.951Z",
+  "timestamp": "2026-12-06T16:30:24.403Z",
   "city": "Pune",
-  "movie": "Pehla Pyaar Doosri Baar",
-  "showtime": "02:35 PM",
+  "movie": "eetha",
+  "showtime": "09:00 AM, Atmos",
   "seatsSelected": 2,
   "seats": "M-T",
-  "totalAmountPayable": "₹536.64",
+  "totalAmountPayable": "₹333.16",
   "availablePaymentOptions": [
     "Pay by any UPI App",
     "Debit/Credit Card",
@@ -19,6 +19,6 @@
     "email": "guest.booking@gmail.com",
     "phone": "9820198201"
   },
-  "finalUrl": "https://in.bookmyshow.com/order-summary/ET00517731/PMPW",
+  "finalUrl": "https://in.bookmyshow.com/order-summary/ET00502500/PMPW",
   "checkoutStatus": "Staged at Final Payment Options Page (Guest Sign-Up/Login Completed, Safe Halt before Payment)"
 }
