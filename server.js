@@ -14,14 +14,23 @@ const { spawn } = require('child_process');
 const { EventEmitter } = require('events');
 
 const {
+  CITY_LOCATIONS,
+  SUPPORTED_CITIES,
+  BUS_ROUTES_DATABASE,
+  PUNE_NAGPUR_SERVICES,
+  PUNE_BOARDING_POINTS,
+  NAGPUR_DROPPING_POINTS,
   generateDynamicBuses,
   getBusSeatLayout,
+  resolvePoints,
+  resolvePointsGeneric,
   runRedBusAutomation
 } = require('./redbus_workflow');
 
 const {
   BMS_MOVIES_DATABASE,
   BMS_THEATERS_DATABASE,
+  BMS_AREAS_DATABASE,
   getCinemaSeatLayout,
   runBMSAutomation
 } = require('./bms_workflow');
@@ -308,32 +317,185 @@ app.get('/api/health', (req, res) => {
 
 app.get('/api/redbus/routes', (req, res) => {
   res.json({
-    popularCities: ['Mumbai', 'Pune', 'Bangalore', 'Goa', 'Delhi', 'Jaipur', 'Hyderabad', 'Chennai'],
+    popularCities: SUPPORTED_CITIES.map(c => c.label),
+    supportedCities: SUPPORTED_CITIES,
     popularRoutes: [
-      { from: 'Mumbai', to: 'Pune', duration: '3h 45m', startingFare: 420 },
-      { from: 'Bangalore', to: 'Goa', duration: '12h 30m', startingFare: 1200 },
-      { from: 'Delhi', to: 'Jaipur', duration: '4h 45m', startingFare: 450 },
-      { from: 'Hyderabad', to: 'Bangalore', duration: '8h 45m', startingFare: 890 }
+      { from: 'Pune',       to: 'Nagpur',              duration: '13h 00m', startingFare: 850,  operators: 4 },
+      { from: 'Pune',       to: 'Chhatrapati Sambhajinagar (Aurangabad)', duration: '6h 45m', startingFare: 580, operators: 3 },
+      { from: 'Pune',       to: 'Mumbai',              duration: '4h 00m',  startingFare: 499,  operators: 2 },
+      { from: 'Mumbai',     to: 'Pune',                duration: '3h 45m',  startingFare: 420,  operators: 4 },
+      { from: 'Mumbai',     to: 'Nagpur',              duration: '12h 30m', startingFare: 1050, operators: 1 },
+      { from: 'Nagpur',     to: 'Pune',                duration: '13h 00m', startingFare: 900,  operators: 2 },
     ]
   });
 });
 
-app.get('/api/redbus/buses', (req, res) => {
-  const { from = 'Mumbai', to = 'Pune', date = 'Tomorrow' } = req.query;
-  const buses = generateDynamicBuses(from, to);
-  res.json({
-    from,
-    to,
-    date,
-    totalBuses: buses.length,
-    buses
-  });
+// City locations (boarding/dropping pool for a city)
+app.get('/api/redbus/locations', (req, res) => {
+  const city = (req.query.city || 'pune').toLowerCase().trim();
+  const locs = CITY_LOCATIONS[city] || [];
+  res.json({ city, totalLocations: locs.length, locations: locs });
 });
 
+// Generic helper: enrich a service with resolved boarding/dropping points + availableSeats
+function enrichService(svc) {
+  const fromCityKey = svc._fromCity || null;
+  const toCityKey   = svc._toCity   || null;
+
+  let boardingPoints, droppingPoints;
+
+  if (svc.boardingPointIds && fromCityKey && CITY_LOCATIONS[fromCityKey]) {
+    // New-style ID-based service
+    boardingPoints = resolvePointsGeneric(svc, 'boarding');
+    droppingPoints = resolvePointsGeneric(svc, 'dropping');
+  } else if (svc.boardingPointIds) {
+    // Fallback to original Pune-Nagpur resolver
+    boardingPoints = resolvePoints(svc, 'boarding');
+    droppingPoints = resolvePoints(svc, 'dropping');
+  } else {
+    // Legacy plain-string services
+    boardingPoints = (svc.boardingPoints || []).map((name, i) => ({ id: `bp-${i}`, name, area: '', time: null }));
+    droppingPoints = (svc.droppingPoints || []).map((name, i) => ({ id: `dp-${i}`, name, area: '', time: null }));
+  }
+
+  const allSeats = svc.seatLayout
+    ? svc.seatLayout.lower.concat(svc.seatLayout.upper)
+    : (svc.availableSeats || []);
+  const availableSeats = svc.bookedSeats
+    ? allSeats.filter(s => !(svc.bookedSeats || []).includes(s))
+    : allSeats;
+
+  return { ...svc, boardingPoints, droppingPoints, availableSeats };
+}
+
+// Search buses for a route
+app.get('/api/redbus/buses', (req, res) => {
+  const rawFrom = (req.query.from || 'Pune').trim();
+  const rawTo   = (req.query.to   || 'Nagpur').trim();
+  const date = (req.query.date || 'Tomorrow');
+  const sort = (req.query.sort || 'departure');
+
+  // Normalise city name to route key segment
+  function cityKey(name) {
+    const n = name.toLowerCase();
+    if (n.includes('aurangabad') || n.includes('sambhajinagar')) return 'aurangabad';
+    if (n.includes('mumbai'))  return 'mumbai';
+    if (n.includes('nagpur'))  return 'nagpur';
+    if (n.includes('pune'))    return 'pune';
+    return n.replace(/\s+/g, '-').replace(/[^a-z-]/g, '');
+  }
+
+  const from = rawFrom;
+  const to   = rawTo;
+  const routeKey = `${cityKey(from)}-${cityKey(to)}`;
+  const rawServices = BUS_ROUTES_DATABASE[routeKey] || generateDynamicBuses(from, to);
+
+  let buses = rawServices.map(enrichService);
+
+  if (sort === 'arrival')    buses.sort((a, b) => (a.arrivalTime   || '').localeCompare(b.arrivalTime   || ''));
+  else if (sort === 'price') buses.sort((a, b) => (a.baseFare || 0) - (b.baseFare || 0));
+  else buses.sort((a, b) => (a.departureTime || '').localeCompare(b.departureTime || ''));
+
+  res.json({ from, to, date, totalBuses: buses.length, sort, buses });
+});
+
+// Get single bus with full details
+app.get('/api/redbus/bus/:busId', (req, res) => {
+  const { busId } = req.params;
+  const allServices = Object.values(BUS_ROUTES_DATABASE).flat();
+  const svc = allServices.find(s => s.id === busId);
+  if (!svc) return res.status(404).json({ error: 'Bus service not found' });
+  res.json(enrichService(svc));
+});
+
+// Get seat layout for a bus
 app.get('/api/redbus/seats', (req, res) => {
   const { busId } = req.query;
-  const layout = getBusSeatLayout(busId);
-  res.json(layout);
+  const allServices = Object.values(BUS_ROUTES_DATABASE).flat();
+  const svc = allServices.find(s => s.id === busId);
+  if (svc && svc.seatLayout) {
+    return res.json({
+      busId,
+      lowerDeck: svc.seatLayout.lower.map(id => ({
+        id, deck: 'Lower',
+        booked: (svc.bookedSeats || []).includes(id),
+        price: svc.baseFare
+      })),
+      upperDeck: svc.seatLayout.upper.map(id => ({
+        id, deck: 'Upper',
+        booked: (svc.bookedSeats || []).includes(id),
+        price: (svc.baseFare || 0) - 50
+      }))
+    });
+  }
+  res.json(getBusSeatLayout(busId));
+});
+
+// In-memory booking store
+const redBusBookings = new Map();
+
+// Create a RedBus booking
+app.post('/api/redbus/bookings', (req, res) => {
+  try {
+    const body = req.body;
+    const { busId, boardingPointId, droppingPointId, passengers, contact, seats,
+            tripGuarantee, travelInsurance, travelDate } = body;
+
+    if (!busId || !passengers || !contact || !seats || seats.length === 0) {
+      return res.status(400).json({ error: 'Missing required booking fields' });
+    }
+    if (!/^[6-9]\d{9}$/.test(contact.phone)) {
+      return res.status(400).json({ error: 'Invalid Indian mobile number' });
+    }
+
+    // Find service across ALL routes
+    const allServices = Object.values(BUS_ROUTES_DATABASE).flat();
+    const svc = allServices.find(s => s.id === busId);
+    if (!svc) return res.status(404).json({ error: 'Bus service not found' });
+
+    const enriched     = enrichService(svc);
+    const perSeat      = svc.baseFare || 500;
+    const baseFare     = perSeat * seats.length;
+    const convenience  = Math.round(baseFare * 0.03);
+    const gst          = Math.round((baseFare + convenience) * 0.05);
+    const tripGtAmt    = tripGuarantee    ? 26 * passengers.length : 0;
+    const travelInsAmt = travelInsurance  ? 15 * passengers.length : 0;
+    const totalPayable = baseFare + convenience + gst + tripGtAmt + travelInsAmt;
+
+    const bookingId = 'RB-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2, 4).toUpperCase();
+    const sessionId = 'RBSESS_' + Math.random().toString(36).substr(2, 9).toUpperCase();
+
+    const bp = enriched.boardingPoints.find(p => p.id === boardingPointId) || { name: boardingPointId };
+    const dp = enriched.droppingPoints.find(p => p.id === droppingPointId) || { name: droppingPointId };
+
+    const booking = {
+      bookingId, sessionId,
+      status: 'CONFIRMED_DEMO',
+      createdAt: new Date().toISOString(),
+      travelDate: travelDate || 'Tomorrow',
+      bus: { id: svc.id, operator: svc.operator, busType: svc.busType, departureTime: svc.departureTime, arrivalTime: svc.arrivalTime },
+      route: { from: svc._fromCity || 'Pune', to: svc._toCity || 'Nagpur' },
+      boardingPoint: bp,
+      droppingPoint: dp,
+      seats, passengers, contact,
+      fare: { perSeatFare: perSeat, baseFare, convenienceFee: convenience, gst, tripGuaranteeFee: tripGtAmt, travelInsuranceFee: travelInsAmt, totalPayable, currency: 'INR' },
+      insurance: { tripGuarantee: !!tripGuarantee, travelInsurance: !!travelInsurance },
+      disclaimer: 'DEMO DATA — This is a simulated booking. No actual payment has been processed.'
+    };
+
+    redBusBookings.set(bookingId, booking);
+    activeSessions.set(sessionId, { ...booking, platform: 'RedBus' });
+    res.json({ success: true, bookingId, sessionId, booking });
+  } catch (err) {
+    console.error('RedBus booking error:', err);
+    res.status(500).json({ error: 'Booking creation failed: ' + err.message });
+  }
+});
+
+app.get('/api/redbus/bookings/:bookingId', (req, res) => {
+  const booking = redBusBookings.get(req.params.bookingId);
+  if (!booking) return res.status(404).json({ error: 'Booking not found' });
+  res.json(booking);
 });
 
 app.get('/api/bms/movies', (req, res) => {
@@ -343,13 +505,51 @@ app.get('/api/bms/movies', (req, res) => {
   });
 });
 
+app.get('/api/bms/areas', (req, res) => {
+  // For Pune city, return Pune+PCMC areas merged; otherwise return city-specific
+  const rawCity = (req.query.city || 'pune').toLowerCase().trim();
+  const city = rawCity === 'pimpri' || rawCity === 'chinchwad' || rawCity === 'pcmc' ? 'pcmc' : rawCity;
+
+  if (city === 'pune') {
+    // Merge Pune (5 areas) + PCMC (4 areas) for the dropdown
+    const puneAreas = BMS_AREAS_DATABASE['pune'] || [];
+    const pcmcAreas = BMS_AREAS_DATABASE['pcmc'] || [];
+    return res.json({ city: 'pune', areas: [...puneAreas, ...pcmcAreas] });
+  }
+
+  const areas = BMS_AREAS_DATABASE[city] || [];
+  res.json({ city, areas });
+});
+
 app.get('/api/bms/theaters', (req, res) => {
-  const city = (req.query.city || 'mumbai').toLowerCase().trim();
-  const theaters = BMS_THEATERS_DATABASE[city] || BMS_THEATERS_DATABASE['mumbai'];
-  res.json({
-    city,
-    theaters
-  });
+  const rawCity = (req.query.city || 'pune').toLowerCase().trim();
+  const areaParam = (req.query.area || '').trim();
+  const localityParam = (req.query.locality || '').toLowerCase().trim();
+
+  // Gather theaters from both pune + pcmc when city is pune
+  let theaters = [];
+  if (rawCity === 'pune') {
+    theaters = [
+      ...(BMS_THEATERS_DATABASE['pune'] || []),
+      ...(BMS_THEATERS_DATABASE['pcmc'] || [])
+    ];
+  } else {
+    theaters = BMS_THEATERS_DATABASE[rawCity] || BMS_THEATERS_DATABASE['pune'];
+  }
+
+  // Filter by area (exact match, case-insensitive)
+  if (areaParam && areaParam.toLowerCase() !== 'all') {
+    theaters = theaters.filter(t => t.area.toLowerCase() === areaParam.toLowerCase());
+  }
+
+  // Filter by locality tag inside area (optional)
+  if (localityParam) {
+    theaters = theaters.filter(t =>
+      (t.localities || []).some(l => l.toLowerCase() === localityParam)
+    );
+  }
+
+  res.json({ city: rawCity, area: areaParam || 'all', totalTheaters: theaters.length, theaters });
 });
 
 app.get('/api/bms/seats', (req, res) => {

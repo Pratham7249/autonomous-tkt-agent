@@ -140,14 +140,24 @@
                     <label>Origin (--from)</label>
                     <div class="input-icon-wrap">
                       <span class="icon">📍</span>
-                      <input type="text" id="rbFrom" value="Mumbai" placeholder="Origin City">
+                      <select id="rbFrom" class="sleek-select">
+                        <option value="Pune" selected>Pune</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Nagpur">Nagpur</option>
+                        <option value="Chhatrapati Sambhajinagar (Aurangabad)">Chhatrapati Sambhajinagar</option>
+                      </select>
                     </div>
                   </div>
                   <div class="form-control">
                     <label>Destination (--to)</label>
                     <div class="input-icon-wrap">
                       <span class="icon">🏁</span>
-                      <input type="text" id="rbTo" value="Pune" placeholder="Destination City">
+                      <select id="rbTo" class="sleek-select">
+                        <option value="Pune">Pune</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Nagpur" selected>Nagpur</option>
+                        <option value="Chhatrapati Sambhajinagar (Aurangabad)">Chhatrapati Sambhajinagar</option>
+                      </select>
                     </div>
                   </div>
                 </div>
@@ -165,10 +175,13 @@
                   <div class="form-control">
                     <label>Coach Operator Preference</label>
                     <select id="rbOperator" class="sleek-select">
-                      <option value="Zingbus Plus Electric & Luxury" selected>Zingbus Plus (AC Sleeper 2+1)</option>
-                      <option value="IntrCity SmartBus Executive">IntrCity SmartBus (BharatBenz)</option>
-                      <option value="Purple Travels Starline">Purple Travels (Scania Multi-Axle)</option>
-                      <option value="VRL Travels Grand Luxuria">VRL Travels (Volvo Multi-Axle)</option>
+                      <option value="VRL Travels" selected>VRL Travels (Volvo Multi-Axle)</option>
+                      <option value="ZingBus">ZingBus (Electric Luxury)</option>
+                      <option value="Sanjay Travels">Sanjay Travels (Scania)</option>
+                      <option value="Prasanna Purple">Prasanna Purple (BharatBenz)</option>
+                      <option value="Rahi Tour And Travels">Rahi Tour And Travels</option>
+                      <option value="Amrut Tours and Travels">Amrut Tours and Travels</option>
+                      <option value="Bhavana Travels">Bhavana Travels</option>
                     </select>
                   </div>
                 </div>
@@ -276,6 +289,9 @@
                   <span>Spawn Live Chrome for RedBus</span>
                   <span class="shortcut-pill">Enter ↵</span>
                 </button>
+                <a href="/redbus.html" target="_blank" class="rb-open-booking-link" id="rbOpenBookingLink">
+                  🚌 Open Full Bus Booking Page →
+                </a>
               </div>
             </div>
 
@@ -290,12 +306,14 @@
               </div>
 
               <div class="card-body-form">
+
+                <!-- ROW 1: City + Movie -->
                 <div class="grid-2-col">
                   <div class="form-control">
                     <label>City (--city)</label>
                     <div class="input-icon-wrap">
                       <span class="icon">📍</span>
-                      <input type="text" id="bmsCity" value="Mumbai" placeholder="City name">
+                      <input type="text" id="bmsCity" value="Pune" placeholder="City name">
                     </div>
                   </div>
                   <div class="form-control">
@@ -307,54 +325,271 @@
                   </div>
                 </div>
 
-                <div class="grid-2-col">
-                  <div class="form-control">
-                    <label>Date (--date)</label>
-                    <select id="bmsDate" class="sleek-select">
-                      <option value="Tomorrow" selected>📅 Tomorrow (Prime Show)</option>
-                      <option value="Today">Today (Late Night)</option>
-                      <option value="This Weekend">This Weekend</option>
-                    </select>
+                <!-- ROW 2: Date -->
+                <div class="form-control">
+                  <label>Date (--date)</label>
+                  <select id="bmsDate" class="sleek-select">
+                    <option value="Tomorrow" selected>📅 Tomorrow (Prime Show)</option>
+                    <option value="Today">Today (Late Night)</option>
+                    <option value="This Weekend">This Weekend</option>
+                  </select>
+                </div>
+
+                <!-- ═══════════════════════════════════════ -->
+                <!-- SECTION A: FORMAT PICKER               -->
+                <!-- ═══════════════════════════════════════ -->
+                <div class="bms-section-block">
+                  <div class="bms-section-header">
+                    <span class="section-icon">🎞️</span>
+                    <span class="section-title">Format</span>
+                    <span class="section-hint">Select preferred screening format</span>
                   </div>
-                  <div class="form-control">
-                    <label>Format & Showtime</label>
-                    <select id="bmsFormat" class="sleek-select">
-                      <option value="2D - 05:30 PM" selected>2D • 05:30 PM (Prime)</option>
-                      <option value="IMAX 2D - 08:45 PM">IMAX 2D • 08:45 PM</option>
-                      <option value="4DX 3D - 02:15 PM">4DX 3D • 02:15 PM</option>
-                    </select>
+                  <div class="format-pills-row" id="bmsFormatPills">
+                    <button type="button" class="format-pill active" data-format="2D">2D</button>
+                    <button type="button" class="format-pill" data-format="IMAX 2D">IMAX 2D</button>
+                    <button type="button" class="format-pill" data-format="4DX">4DX</button>
+                    <button type="button" class="format-pill" data-format="Dolby Atmos">Dolby Atmos</button>
+                    <button type="button" class="format-pill" data-format="IMAX with Laser">IMAX Laser</button>
+                    <button type="button" class="format-pill" data-format="Any">Any</button>
                   </div>
                 </div>
 
-                <div class="grid-2-col">
-                  <div class="form-control">
-                    <label>Seating Category</label>
-                    <select id="bmsCategory" class="sleek-select">
-                      <option value="Gold (₹350)" selected>Gold Tier (₹350)</option>
-                      <option value="Club (₹250)">Club Tier (₹250)</option>
-                      <option value="Executive (₹180)">Executive Tier (₹180)</option>
-                    </select>
+                <!-- ═══════════════════════════════════════ -->
+                <!-- SECTION B: SHOWTIME RANGE              -->
+                <!-- ═══════════════════════════════════════ -->
+                <div class="bms-section-block">
+                  <div class="bms-section-header">
+                    <span class="section-icon">🕐</span>
+                    <span class="section-title">Showtime Range</span>
+                    <span class="section-hint">Show must fall between these times</span>
                   </div>
-                  <div class="form-control">
-                    <label>Seat Count Stepper (--seats)</label>
-                    <div class="stepper-wrap">
-                      <button type="button" class="step-btn" id="bmsMinusBtn">−</button>
-                      <span class="step-val" id="bmsSeatVal">2</span>
-                      <button type="button" class="step-btn" id="bmsPlusBtn">+</button>
+                  <div class="showtime-range-row">
+                    <div class="time-range-group">
+                      <label class="time-label">From</label>
+                      <select id="bmsTimeFrom" class="sleek-select time-select">
+                        <option value="00:00">12:00 AM (Any)</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00" selected>1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                      </select>
+                    </div>
+                    <span class="time-range-arrow">→</span>
+                    <div class="time-range-group">
+                      <label class="time-label">To</label>
+                      <select id="bmsTimeTo" class="sleek-select time-select">
+                        <option value="12:00">12:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="22:00" selected>10:00 PM</option>
+                        <option value="23:59">11:59 PM (Any)</option>
+                      </select>
+                    </div>
+                    <div class="matched-shows-pill" id="bmsMatchedShowsPill">
+                      <span id="bmsMatchedCount">—</span> shows matched
                     </div>
                   </div>
                 </div>
 
-                <!-- Live Syntax-Highlighted CLI Preview Bar -->
+                <!-- ═══════════════════════════════════════ -->
+                <!-- SECTION C: THEATER — AREA FIRST        -->
+                <!-- ═══════════════════════════════════════ -->
+                <div class="bms-section-block">
+                  <div class="bms-section-header">
+                    <span class="section-icon">📍</span>
+                    <span class="section-title">Theater</span>
+                    <span class="section-hint">Area → Locality → Theater</span>
+                  </div>
+
+                  <!-- Step 1: Area Dropdown split into Pune / PCMC groups -->
+                  <div class="area-step-label">Step 1 — Choose Area</div>
+                  <div class="area-select-wrap">
+                    <select id="bmsAreaSelect" class="sleek-select area-select-full">
+                      <option value="All">🗺️ All Areas</option>
+                      <optgroup label="── Pune ──">
+                        <option value="Central Pune"    selected>Central Pune</option>
+                        <option value="West Pune">West Pune</option>
+                        <option value="South-West Pune">South-West Pune</option>
+                        <option value="East Pune">East Pune</option>
+                        <option value="South-East Pune">South-East Pune</option>
+                      </optgroup>
+                      <optgroup label="── PCMC ──">
+                        <option value="Wakad">Wakad</option>
+                        <option value="Hinjawadi (PCMC)">Hinjawadi (PCMC)</option>
+                        <option value="Chinchwad">Chinchwad</option>
+                        <option value="Bhosari">Bhosari</option>
+                      </optgroup>
+                    </select>
+                  </div>
+
+                  <!-- Step 2: Locality filter chips (populated dynamically) -->
+                  <div class="locality-filter-row" id="bmsLocalityRow" style="display:none;">
+                    <div class="area-step-label" style="margin: 8px 0 6px;">Step 2 — Filter by Locality <span class="optional-hint">(optional)</span></div>
+                    <div class="locality-chips-wrap" id="bmsLocalityChips"></div>
+                  </div>
+
+                  <!-- Step 3: Theater Cards -->
+                  <div class="area-step-label" style="margin-top: 10px;">
+                    Step <span id="theaterStepNum">2</span> — Choose Theater
+                    <span class="theater-count-hint" id="bmsTheaterCountHint"></span>
+                  </div>
+                  <div class="theater-cards-list" id="bmsTheaterCards">
+                    <div class="theater-loading">Loading theaters…</div>
+                  </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════ -->
+                <!-- SECTION D: PRICE / SEATING CATEGORY    -->
+                <!-- ═══════════════════════════════════════ -->
+                <div class="bms-section-block">
+                  <div class="bms-section-header">
+                    <span class="section-icon">💺</span>
+                    <span class="section-title">Seating Category & Price</span>
+                    <span class="section-hint">Pick a range or enter a manual max price</span>
+                  </div>
+
+                  <!-- Preset range pills -->
+                  <div class="price-range-pills" id="bmsPriceRangePills">
+                    <button type="button" class="price-range-pill" data-min="0"   data-max="100">Under ₹100</button>
+                    <button type="button" class="price-range-pill" data-min="100" data-max="200">₹100 – 200</button>
+                    <button type="button" class="price-range-pill active" data-min="200" data-max="300">₹200 – 300</button>
+                    <button type="button" class="price-range-pill" data-min="300" data-max="400">₹300 – 400</button>
+                    <button type="button" class="price-range-pill" data-min="400" data-max="500">₹400 – 500</button>
+                    <button type="button" class="price-range-pill" data-min="500" data-max="600">₹500 – 600</button>
+                    <button type="button" class="price-range-pill" data-min="600" data-max="700">₹600 – 700</button>
+                    <button type="button" class="price-range-pill" data-min="0"   data-max="9999">Any Price</button>
+                  </div>
+
+                  <!-- Manual override -->
+                  <div class="price-manual-row">
+                    <span class="manual-label">Or enter max price manually:</span>
+                    <div class="manual-price-input-wrap">
+                      <span class="rupee-sym">₹</span>
+                      <input type="number" id="bmsManualPrice" placeholder="e.g. 450" min="0" max="5000" step="50">
+                      <button type="button" id="bmsApplyManualPrice" class="apply-manual-btn">Apply</button>
+                    </div>
+                  </div>
+
+                  <!-- Active price filter badge -->
+                  <div class="active-price-badge-row">
+                    <span class="active-price-label">Active filter:</span>
+                    <span class="active-price-badge" id="bmsActivePriceBadge">₹200 – ₹300</span>
+                    <span class="seats-in-range" id="bmsSeatsInRange">— tiers available</span>
+                  </div>
+                </div>
+
+                <!-- ROW: Seat Count -->
+                <div class="form-control">
+                  <label>Number of Seats (--seats)</label>
+                  <div class="stepper-wrap">
+                    <button type="button" class="step-btn" id="bmsMinusBtn">−</button>
+                    <span class="step-val" id="bmsSeatVal">2</span>
+                    <button type="button" class="step-btn" id="bmsPlusBtn">+</button>
+                  </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════ -->
+                <!-- SECTION E: SEAT PREFERENCE             -->
+                <!-- ═══════════════════════════════════════ -->
+                <div class="bms-section-block">
+                  <div class="bms-section-header">
+                    <span class="section-icon">🪑</span>
+                    <span class="section-title">Seat Preference</span>
+                    <span class="section-hint">Optional — skip to let agent choose</span>
+                  </div>
+
+                  <!-- Position preference -->
+                  <div class="seat-pref-group-label">Position in Hall</div>
+                  <div class="seat-pref-pills-row" id="bmsSeatPositionPills">
+                    <button type="button" class="seat-pref-pill" data-pref="Middle" data-group="position" title="Centre seats, balanced view & sound">
+                      <span class="pref-icon">⬛</span>
+                      <span class="pref-label">Middle</span>
+                      <span class="pref-desc">Best view</span>
+                    </button>
+                    <button type="button" class="seat-pref-pill" data-pref="Front" data-group="position" title="Closer to the screen">
+                      <span class="pref-icon">⬆️</span>
+                      <span class="pref-label">Front</span>
+                      <span class="pref-desc">Immersive</span>
+                    </button>
+                    <button type="button" class="seat-pref-pill" data-pref="Back" data-group="position" title="Further from the screen">
+                      <span class="pref-icon">⬇️</span>
+                      <span class="pref-label">Back</span>
+                      <span class="pref-desc">Overview</span>
+                    </button>
+                    <button type="button" class="seat-pref-pill" data-pref="Corner" data-group="position" title="Side-most seats in a row">
+                      <span class="pref-icon">↙️</span>
+                      <span class="pref-label">Corner</span>
+                      <span class="pref-desc">Side angle</span>
+                    </button>
+                  </div>
+
+                  <!-- Aisle / Accessibility preference -->
+                  <div class="seat-pref-group-label" style="margin-top: 10px;">Row Type</div>
+                  <div class="seat-pref-pills-row" id="bmsSeatRowPills">
+                    <button type="button" class="seat-pref-pill" data-pref="Aisle" data-group="row" title="End seat next to the aisle">
+                      <span class="pref-icon">🚶</span>
+                      <span class="pref-label">Aisle</span>
+                      <span class="pref-desc">Easy exit</span>
+                    </button>
+                    <button type="button" class="seat-pref-pill" data-pref="Recliner" data-group="row" title="Recliner / premium row">
+                      <span class="pref-icon">💺</span>
+                      <span class="pref-label">Recliner</span>
+                      <span class="pref-desc">Comfort</span>
+                    </button>
+                    <button type="button" class="seat-pref-pill" data-pref="Couple" data-group="row" title="Couple seats with shared armrest removed">
+                      <span class="pref-icon">👫</span>
+                      <span class="pref-label">Couple</span>
+                      <span class="pref-desc">Side by side</span>
+                    </button>
+                    <button type="button" class="seat-pref-pill" data-pref="Accessible" data-group="row" title="Wheelchair accessible seats">
+                      <span class="pref-icon">♿</span>
+                      <span class="pref-label">Accessible</span>
+                      <span class="pref-desc">Wheelchair</span>
+                    </button>
+                  </div>
+
+                  <!-- Active selection summary + clear -->
+                  <div class="seat-pref-summary-row" id="bmsSeatPrefSummaryRow">
+                    <span class="pref-summary-label">Selected:</span>
+                    <span class="pref-summary-value" id="bmsSeatPrefSummary">No preference</span>
+                    <button type="button" class="pref-clear-btn" id="bmsClearSeatPref" style="display:none;">
+                      ✕ Clear preference
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════ -->
+                <!-- ERROR / SUGGESTION PANEL               -->
+                <!-- ═══════════════════════════════════════ -->
+                <div class="bms-suggestion-panel" id="bmsSuggestionPanel" style="display:none;">
+                  <div class="suggestion-header">
+                    <span class="suggestion-icon">⚠️</span>
+                    <span class="suggestion-title" id="bmsSuggestionTitle">No matches found</span>
+                  </div>
+                  <div class="suggestion-body" id="bmsSuggestionBody"></div>
+                  <div class="suggestion-actions" id="bmsSuggestionActions"></div>
+                </div>
+
+                <!-- Live CLI Preview -->
                 <div class="cli-preview-strip">
                   <div class="cli-strip-top">
                     <span class="cli-label">LIVE CLI COMMAND PREVIEW:</span>
                     <button type="button" class="copy-cmd-btn" id="copyBmsCmdBtn" title="Copy CLI command to clipboard">Copy</button>
                   </div>
-                  <code class="cli-code-text" id="bmsCliPreview">node index.js --city="Mumbai" --show="Heart of the Beast" --date="Tomorrow" --seats=2</code>
+                  <code class="cli-code-text" id="bmsCliPreview">node index.js --city="Pune" --show="Heart of the Beast" --date="Tomorrow" --seats=2</code>
                 </div>
 
-                <!-- Action Button -->
+                <!-- Execute Button -->
                 <button type="button" class="execute-agent-btn bms-btn" id="executeBmsAgentBtn">
                   <span class="play-icon">▶</span>
                   <span>Spawn Live Chrome for BookMyShow</span>

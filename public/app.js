@@ -24,7 +24,20 @@
     bmsSeatsCount: 2,
     baseFare: 998,
     appliedDiscount: 0,
-    promoCode: ''
+    promoCode: '',
+    // BMS new state
+    bmsSelectedFormat: '2D',
+    bmsTimeFrom: '13:00',
+    bmsTimeTo: '22:00',
+    bmsSelectedArea: 'Central Pune',
+    bmsSelectedTheater: null,
+    bmsSelectedShowtime: null,
+    bmsSelectedLocality: '',
+    bmsPriceMin: 200,
+    bmsPriceMax: 300,
+    bmsTheaters: [],     // cached from API
+    bmsSeatPosition: '', // 'Middle' | 'Front' | 'Back' | 'Corner' | ''
+    bmsSeatRow: ''       // 'Aisle' | 'Recliner' | 'Couple' | 'Accessible' | ''
   };
 
   // --- Initialize Theme ---
@@ -63,17 +76,28 @@
   const executeRbAgentBtn = document.getElementById('executeRbAgentBtn');
 
   // BookMyShow Form Elements
-  const bmsCity = document.getElementById('bmsCity');
-  const bmsMovie = document.getElementById('bmsMovie');
-  const bmsDate = document.getElementById('bmsDate');
-  const bmsFormat = document.getElementById('bmsFormat');
-  const bmsCategory = document.getElementById('bmsCategory');
-  const bmsMinusBtn = document.getElementById('bmsMinusBtn');
-  const bmsPlusBtn = document.getElementById('bmsPlusBtn');
-  const bmsSeatVal = document.getElementById('bmsSeatVal');
-  const bmsCliPreview = document.getElementById('bmsCliPreview');
-  const copyBmsCmdBtn = document.getElementById('copyBmsCmdBtn');
+  const bmsCity          = document.getElementById('bmsCity');
+  const bmsMovie         = document.getElementById('bmsMovie');
+  const bmsDate          = document.getElementById('bmsDate');
+  const bmsTimeFrom      = document.getElementById('bmsTimeFrom');
+  const bmsTimeTo        = document.getElementById('bmsTimeTo');
+  const bmsMatchedCount  = document.getElementById('bmsMatchedCount');
+  const bmsMinusBtn      = document.getElementById('bmsMinusBtn');
+  const bmsPlusBtn       = document.getElementById('bmsPlusBtn');
+  const bmsSeatVal       = document.getElementById('bmsSeatVal');
+  const bmsCliPreview    = document.getElementById('bmsCliPreview');
+  const copyBmsCmdBtn    = document.getElementById('copyBmsCmdBtn');
   const executeBmsAgentBtn = document.getElementById('executeBmsAgentBtn');
+  const bmsManualPrice      = document.getElementById('bmsManualPrice');
+  const bmsApplyManualPrice = document.getElementById('bmsApplyManualPrice');
+  const bmsActivePriceBadge = document.getElementById('bmsActivePriceBadge');
+  const bmsSeatsInRange     = document.getElementById('bmsSeatsInRange');
+  const bmsTheaterCards     = document.getElementById('bmsTheaterCards');
+  const bmsMatchedShowsPill = document.getElementById('bmsMatchedShowsPill');
+  const bmsSuggestionPanel  = document.getElementById('bmsSuggestionPanel');
+  const bmsSuggestionTitle  = document.getElementById('bmsSuggestionTitle');
+  const bmsSuggestionBody   = document.getElementById('bmsSuggestionBody');
+  const bmsSuggestionActions = document.getElementById('bmsSuggestionActions');
 
   // IRCTC Form Elements
   const irctcFrom = document.getElementById('irctcFrom');
@@ -229,13 +253,29 @@
       if (vpRbRoute) vpRbRoute.textContent = `${fromVal} ➔ ${toVal}`;
     }
 
+    // Update the booking page link with current from/to
+    const rbBookingLink = document.getElementById('rbOpenBookingLink');
+    if (rbBookingLink && rbFrom && rbTo) {
+      const f = encodeURIComponent(rbFrom.value || 'Pune');
+      const t = encodeURIComponent(rbTo.value   || 'Nagpur');
+      rbBookingLink.href = `/redbus.html?from=${f}&to=${t}`;
+      rbBookingLink.textContent = `🚌 Open Full ${rbFrom.value || 'Pune'} → ${rbTo.value || 'Nagpur'} Booking Page →`;
+    }
+
     // BMS CLI
-    if (bmsCliPreview) {
-      const cityVal = (bmsCity && bmsCity.value.trim()) || 'Mumbai';
-      const showVal = (bmsMovie && bmsMovie.value.trim()) || 'Ramayana';
-      const dateVal = (bmsDate && bmsDate.value) || 'Tomorrow';
-      const seatsVal = state.bmsSeatsCount || 2;
-      bmsCliPreview.textContent = `node index.js --city="${cityVal}" --show="${showVal}" --date="${dateVal}" --seats=${seatsVal}`;
+    if (bmsCliPreview) {      const cityVal    = (bmsCity  && bmsCity.value.trim())  || 'Pune';
+      const showVal    = (bmsMovie && bmsMovie.value.trim()) || 'Heart of the Beast';
+      const dateVal    = (bmsDate  && bmsDate.value)         || 'Tomorrow';
+      const seatsVal   = state.bmsSeatsCount || 2;
+      const formatVal  = state.bmsSelectedFormat || '2D';
+      const theaterVal = state.bmsSelectedTheater  ? `--theater="${state.bmsSelectedTheater}"` : '';
+      const timeVal    = state.bmsSelectedShowtime
+        ? `--time="${state.bmsSelectedShowtime}"`
+        : `--timeFrom="${state.bmsTimeFrom}" --timeTo="${state.bmsTimeTo}"`;
+      const priceVal   = `--maxPrice=${state.bmsPriceMax}`;
+      const prefParts  = [state.bmsSeatPosition, state.bmsSeatRow].filter(Boolean);
+      const prefVal    = prefParts.length ? `--seatPref="${prefParts.join(',')}"` : '';
+      bmsCliPreview.textContent = `node index.js --city="${cityVal}" --show="${showVal}" --date="${dateVal}" --format="${formatVal}" --seats=${seatsVal} ${theaterVal} ${timeVal} ${priceVal} ${prefVal}`.replace(/\s+/g, ' ').trim();
       if (vpBmsTitle) vpBmsTitle.textContent = showVal;
     }
 
@@ -255,8 +295,10 @@
   // Hook input changes to update preview
   [rbFrom, rbTo, rbDate, rbOperator, rbBoarding, rbDropping, rbPhone, rbEmail, rbPassengerName, rbPassengerAge, rbPassengerGender].forEach(el => {
     if (el) el.addEventListener('input', updateCliPreviews);
+    if (el) el.addEventListener('change', updateCliPreviews);
   });
-  [bmsCity, bmsMovie, bmsDate, bmsFormat, bmsCategory].forEach(el => {
+  // BMS text inputs: only movie/city/date need CLI preview refresh (time handled separately below)
+  [bmsCity, bmsMovie, bmsDate].forEach(el => {
     if (el) el.addEventListener('input', updateCliPreviews);
   });
   [irctcFrom, irctcTo, irctcDate, irctcClass, irctcQuota, irctcBerth].forEach(el => {
@@ -297,6 +339,508 @@
     });
   }
   initMiniDeck();
+
+  // ==========================================================
+  // BMS ENHANCED FORM LOGIC
+  // ==========================================================
+
+  // ── Helper: convert "HH:MM" string → minutes since midnight ──
+  function timeToMinutes(hhmm) {
+    const parts = (hhmm || '00:00').split(':');
+    return parseInt(parts[0], 10) * 60 + parseInt(parts[1] || '0', 10);
+  }
+
+  // ── Helper: convert showtime string "06:15 PM" → minutes ──
+  function showtimeToMinutes(timeStr) {
+    // e.g. "06:15 PM" or "10:00 PM, Dolby 7.1"
+    const clean = timeStr.split(',')[0].trim();
+    const m = clean.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    if (!m) return 0;
+    let h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    const ampm = m[3].toUpperCase();
+    if (ampm === 'PM' && h !== 12) h += 12;
+    if (ampm === 'AM' && h === 12) h = 0;
+    return h * 60 + min;
+  }
+
+  // DOM refs for new area/locality controls
+  const bmsAreaSelect       = document.getElementById('bmsAreaSelect');
+  const bmsLocalityRow      = document.getElementById('bmsLocalityRow');
+  const bmsLocalityChips    = document.getElementById('bmsLocalityChips');
+  const bmsTheaterCountHint = document.getElementById('bmsTheaterCountHint');
+  const theaterStepNum      = document.getElementById('theaterStepNum');
+
+  // ── Fetch theaters for the current city+area from API ──
+  async function bmsLoadTheaters() {
+    const city = (bmsCity && bmsCity.value.trim().toLowerCase()) || 'pune';
+    const area = state.bmsSelectedArea === 'All' ? '' : state.bmsSelectedArea;
+    try {
+      const r = await fetch(`/api/bms/theaters?city=${encodeURIComponent(city)}&area=${encodeURIComponent(area)}`);
+      const data = await r.json();
+      state.bmsTheaters = data.theaters || [];
+    } catch (e) {
+      state.bmsTheaters = [];
+    }
+    // Build locality list from loaded theaters
+    bmsRenderLocalityChips();
+    bmsRenderTheaterCards();
+  }
+
+  // ── Render locality filter chips ──
+  function bmsRenderLocalityChips() {
+    if (!bmsLocalityRow || !bmsLocalityChips) return;
+
+    // Collect unique localities from loaded theaters
+    const localitySet = new Set();
+    state.bmsTheaters.forEach(t => (t.localities || []).forEach(l => localitySet.add(l)));
+    const localities = [...localitySet].sort();
+
+    if (localities.length <= 1 || state.bmsSelectedArea === 'All') {
+      bmsLocalityRow.style.display = 'none';
+      if (theaterStepNum) theaterStepNum.textContent = '2';
+      return;
+    }
+
+    bmsLocalityRow.style.display = 'block';
+    if (theaterStepNum) theaterStepNum.textContent = '3';
+
+    bmsLocalityChips.innerHTML = [
+      `<button type="button" class="locality-chip${state.bmsSelectedLocality === '' ? ' active' : ''}" data-locality="">All</button>`,
+      ...localities.map(l =>
+        `<button type="button" class="locality-chip${state.bmsSelectedLocality === l ? ' active' : ''}" data-locality="${escapeAttr(l)}">${l}</button>`)
+    ].join('');
+
+    bmsLocalityChips.querySelectorAll('.locality-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.bmsSelectedLocality = chip.dataset.locality;
+        state.bmsSelectedTheater  = null;
+        state.bmsSelectedShowtime = null;
+        bmsLocalityChips.querySelectorAll('.locality-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        bmsRenderTheaterCards();
+        updateCliPreviews();
+      });
+    });
+  }
+
+  // ── Render theater cards with inline showtime chips ──
+  function bmsRenderTheaterCards() {
+    if (!bmsTheaterCards) return;
+
+    // Apply locality filter on top of already area-filtered theaters
+    let theaters = state.bmsTheaters;
+    if (state.bmsSelectedLocality) {
+      theaters = theaters.filter(t =>
+        (t.localities || []).some(l => l === state.bmsSelectedLocality)
+      );
+    }
+
+    // Update count hint
+    if (bmsTheaterCountHint) {
+      bmsTheaterCountHint.textContent = theaters.length ? `(${theaters.length} theater${theaters.length > 1 ? 's' : ''})` : '';
+    }
+
+    if (!theaters.length) {
+      bmsTheaterCards.innerHTML = `<div class="theater-loading">No theaters found for this area.</div>`;
+      bmsShowSuggestion('no-theaters');
+      return;
+    }
+
+    // Always read time directly from DOM so it's never stale
+    const fromMin = timeToMinutes(bmsTimeFrom ? bmsTimeFrom.value : state.bmsTimeFrom);
+    const toMin   = timeToMinutes(bmsTimeTo   ? bmsTimeTo.value   : state.bmsTimeTo);
+
+    let totalMatchedShowtimes = 0;
+    let html = '';
+
+    theaters.forEach((theater) => {
+      // Filter showtimes by format, time range, and price
+      const matchingShowtimes = theater.showtimes.filter(st => {
+        const fmtOk = state.bmsSelectedFormat === 'Any' || st.format === state.bmsSelectedFormat;
+        const stMin = showtimeToMinutes(st.time);
+        const timeOk = stMin >= fromMin && stMin <= toMin;
+        // Price check: does at least one tier fall in range?
+        const priceOk = Object.values(st.tiers || {}).some(p => p >= state.bmsPriceMin && p <= state.bmsPriceMax);
+        return fmtOk && timeOk && priceOk;
+      });
+
+      totalMatchedShowtimes += matchingShowtimes.length;
+
+      // Build format tags
+      const fmtTags = theater.formats.map(f => `<span class="theater-format-tag">${f}</span>`).join('');
+
+      // Build all showtime chips (grey out non-matching)
+      const chips = theater.showtimes.map(st => {
+        const fmtOk = state.bmsSelectedFormat === 'Any' || st.format === state.bmsSelectedFormat;
+        const stMin = showtimeToMinutes(st.time);
+        const timeOk = stMin >= fromMin && stMin <= toMin;
+        const priceOk = Object.values(st.tiers || {}).some(p => p >= state.bmsPriceMin && p <= state.bmsPriceMax);
+        const matches = fmtOk && timeOk && priceOk;
+
+        const isSelected = state.bmsSelectedTheater === theater.name && state.bmsSelectedShowtime === st.time;
+        const statusShort = st.status === 'Fast Filling' ? '🔥' : st.status === 'Almost Full' ? '⚠️' : '';
+        // Show cheapest matching price in chip
+        const matchPrices = Object.values(st.tiers || {}).filter(p => p >= state.bmsPriceMin && p <= state.bmsPriceMax);
+        const priceHint = matchPrices.length ? ` ₹${Math.min(...matchPrices)}` : '';
+
+        return `<button type="button"
+          class="showtime-chip${isSelected ? ' selected' : ''}${!matches ? ' filtered-out' : ''}"
+          data-theater="${escapeAttr(theater.name)}"
+          data-time="${escapeAttr(st.time)}"
+          data-format="${escapeAttr(st.format)}"
+          data-status="${escapeAttr(st.status)}"
+          title="${st.format} · ${st.status}"
+          >${st.time.split(',')[0]}${priceHint}${statusShort ? `<span class="chip-status">${statusShort}</span>` : ''}</button>`;
+      }).join('');
+
+      const isTheaterSelected = state.bmsSelectedTheater === theater.name;
+
+      html += `
+        <div class="theater-card-item${isTheaterSelected ? ' selected' : ''}" data-theater="${escapeAttr(theater.name)}">
+          <div class="theater-card-name">${theater.name}</div>
+          <div class="theater-card-meta">
+            <span class="theater-card-location">📍 ${theater.location}</span>
+            ${fmtTags}
+          </div>
+          ${matchingShowtimes.length === 0
+            ? `<div class="theater-no-match">No showtimes match your format/time/price filters</div>`
+            : `<div class="theater-showtimes-strip">${chips}</div>`
+          }
+        </div>`;
+    });
+
+    bmsTheaterCards.innerHTML = html;
+
+    // Update matched-shows pill
+    if (bmsMatchedCount) bmsMatchedCount.textContent = totalMatchedShowtimes;
+
+    // Attach showtime chip clicks
+    bmsTheaterCards.querySelectorAll('.showtime-chip:not(.filtered-out)').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.bmsSelectedTheater = chip.dataset.theater;
+        state.bmsSelectedShowtime = chip.dataset.time;
+        bmsHideSuggestion();
+        bmsRenderTheaterCards(); // re-render to update selected states
+        updateCliPreviews();
+      });
+    });
+
+    // Attach theater card header click (selects theater without showtime)
+    bmsTheaterCards.querySelectorAll('.theater-card-item').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.showtime-chip')) return;
+        state.bmsSelectedTheater = card.dataset.theater;
+        state.bmsSelectedShowtime = null;
+        bmsRenderTheaterCards();
+        updateCliPreviews();
+      });
+    });
+
+    // Run suggestion logic
+    bmsRunSuggestion(totalMatchedShowtimes, theaters.length);
+  }
+
+  // ── Run all filters and re-render (called on any filter change) ──
+  function bmsRunFilters() {
+    // Always sync time state from DOM first
+    if (bmsTimeFrom) state.bmsTimeFrom = bmsTimeFrom.value;
+    if (bmsTimeTo)   state.bmsTimeTo   = bmsTimeTo.value;
+    // Reset showtime selection when filters change
+    state.bmsSelectedShowtime = null;
+    bmsRenderTheaterCards();
+    bmsUpdatePriceBadge();
+    updateCliPreviews();
+  }
+
+  // ── Price badge + seats-in-range text ──
+  function bmsUpdatePriceBadge() {
+    if (!bmsActivePriceBadge) return;
+    const min = state.bmsPriceMin;
+    const max = state.bmsPriceMax;
+    if (min === 0 && max >= 9999) {
+      bmsActivePriceBadge.textContent = 'Any Price';
+    } else if (min === 0) {
+      bmsActivePriceBadge.textContent = `Under ₹${max}`;
+    } else {
+      bmsActivePriceBadge.textContent = `₹${min} – ₹${max}`;
+    }
+    // Count tiers across all loaded theaters
+    let tierSet = new Set();
+    state.bmsTheaters.forEach(t => {
+      t.showtimes.forEach(st => {
+        Object.entries(st.tiers || {}).forEach(([tier, price]) => {
+          if (price >= min && price <= max) tierSet.add(tier);
+        });
+      });
+    });
+    if (bmsSeatsInRange) {
+      bmsSeatsInRange.textContent = tierSet.size > 0
+        ? `(${[...tierSet].join(', ')} available)`
+        : '— no tiers in this range';
+    }
+  }
+
+  // ── Show/hide suggestion panel ──
+  function bmsRunSuggestion(matchedShowtimes, totalTheaters) {
+    if (!bmsSuggestionPanel) return;
+    if (matchedShowtimes > 0) { bmsHideSuggestion(); return; }
+
+    // Build suggestions based on what's wrong
+    let title = 'No showtimes match your filters';
+    let bodyLines = [];
+    let actions = [];
+
+    const city = (bmsCity && bmsCity.value.trim()) || 'Pune';
+    const movie = (bmsMovie && bmsMovie.value.trim()) || 'this movie';
+
+    if (totalTheaters === 0) {
+      title = `No theaters found in ${state.bmsSelectedArea}`;
+      bodyLines = [
+        `No theaters were found for <strong>${city}</strong> in the <strong>${state.bmsSelectedArea}</strong> area.`,
+        `Try a different area or check if the city name is correct.`
+      ];
+      actions = [
+        { label: '🗺️ Show All Areas', action: 'area-all' },
+        { label: '🏙️ Change City', action: 'city-change' }
+      ];
+    } else if (state.bmsSelectedFormat !== 'Any') {
+      title = `"${state.bmsSelectedFormat}" format not found in this area`;
+      bodyLines = [
+        `No theaters in <strong>${state.bmsSelectedArea}</strong> are screening <strong>${movie}</strong> in <strong>${state.bmsSelectedFormat}</strong> format.`,
+        `Available alternatives:`
+      ];
+      // Collect formats actually available
+      const availFormats = new Set();
+      state.bmsTheaters.forEach(t => t.formats.forEach(f => availFormats.add(f)));
+      bodyLines.push(`<ul>${[...availFormats].map(f => `<li>${f}</li>`).join('')}</ul>`);
+      actions = [
+        { label: '🎞️ Switch to 2D', action: 'format-2d' },
+        { label: '🎞️ Try Any Format', action: 'format-any' },
+        { label: '🕐 Expand Time Range', action: 'time-expand' }
+      ];
+    } else {
+      title = 'No showtimes match your time & price filters';
+      bodyLines = [
+        `Try widening your showtime range or adjusting the price range.`,
+        `Other options:`
+      ];
+      actions = [
+        { label: '🕐 Expand to All Day', action: 'time-expand' },
+        { label: '💰 Any Price', action: 'price-any' },
+        { label: '🗺️ Try Another Area', action: 'area-all' }
+      ];
+    }
+
+    if (bmsSuggestionTitle) bmsSuggestionTitle.textContent = title;
+    if (bmsSuggestionBody)  bmsSuggestionBody.innerHTML = bodyLines.join('<br>');
+
+    if (bmsSuggestionActions) {
+      bmsSuggestionActions.innerHTML = actions.map(a =>
+        `<button type="button" class="suggest-action-btn primary-suggest" data-action="${a.action}">${a.label}</button>`
+      ).join('');
+
+      bmsSuggestionActions.querySelectorAll('.suggest-action-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.action;
+          if (act === 'format-2d')   { bmsSetFormat('2D'); }
+          if (act === 'format-any')  { bmsSetFormat('Any'); }
+          if (act === 'time-expand') { bmsExpandTime(); }
+          if (act === 'price-any')   { bmsSetPriceRange(0, 9999); }
+          if (act === 'area-all')    { bmsSetArea('All'); }
+          if (act === 'city-change') { if (bmsCity) bmsCity.focus(); }
+        });
+      });
+    }
+
+    if (bmsSuggestionPanel) bmsSuggestionPanel.style.display = 'block';
+  }
+
+  function bmsHideSuggestion() {
+    if (bmsSuggestionPanel) bmsSuggestionPanel.style.display = 'none';
+  }
+
+  // ── Quick-fix helpers called by suggestion buttons ──
+  function bmsSetFormat(fmt) {
+    state.bmsSelectedFormat = fmt;
+    document.querySelectorAll('.format-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.format === fmt);
+    });
+    bmsRunFilters();
+  }
+  function bmsExpandTime() {
+    state.bmsTimeFrom = '00:00';
+    state.bmsTimeTo   = '23:59';
+    if (bmsTimeFrom) { bmsTimeFrom.value = '00:00'; }
+    if (bmsTimeTo)   { bmsTimeTo.value   = '23:59'; }
+    // Manually trigger change to ensure re-render
+    bmsRunFilters();
+  }
+  function bmsSetPriceRange(min, max) {
+    state.bmsPriceMin = min;
+    state.bmsPriceMax = max;
+    document.querySelectorAll('.price-range-pill').forEach(p => {
+      p.classList.toggle('active',
+        parseInt(p.dataset.min) === min && parseInt(p.dataset.max) === max);
+    });
+    bmsUpdatePriceBadge();
+    bmsRunFilters();
+  }
+  function bmsSetArea(area) {
+    state.bmsSelectedArea     = area;
+    state.bmsSelectedLocality = '';
+    state.bmsSelectedTheater  = null;
+    state.bmsSelectedShowtime = null;
+    if (bmsAreaSelect) bmsAreaSelect.value = area;
+    bmsLoadTheaters();
+  }
+
+  function escapeAttr(str) {
+    return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // ── Wire FORMAT pills ──
+  document.querySelectorAll('.format-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      state.bmsSelectedFormat = pill.dataset.format;
+      document.querySelectorAll('.format-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      bmsRunFilters();
+    });
+  });
+
+  // ── Wire AREA select dropdown ──
+  if (bmsAreaSelect) {
+    bmsAreaSelect.addEventListener('change', () => {
+      state.bmsSelectedArea     = bmsAreaSelect.value;
+      state.bmsSelectedLocality = '';
+      state.bmsSelectedTheater  = null;
+      state.bmsSelectedShowtime = null;
+      bmsLoadTheaters();
+    });
+  }
+
+  // ── Wire PRICE RANGE pills ──
+  document.querySelectorAll('.price-range-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const min = parseInt(pill.dataset.min, 10);
+      const max = parseInt(pill.dataset.max, 10);
+      bmsSetPriceRange(min, max);
+    });
+  });
+
+  // ── Wire MANUAL PRICE apply ──
+  if (bmsApplyManualPrice && bmsManualPrice) {
+    bmsApplyManualPrice.addEventListener('click', () => {
+      const val = parseInt(bmsManualPrice.value, 10);
+      if (!isNaN(val) && val > 0) {
+        // Manual = 0 to val range, deactivate all preset pills
+        state.bmsPriceMin = 0;
+        state.bmsPriceMax = val;
+        document.querySelectorAll('.price-range-pill').forEach(p => p.classList.remove('active'));
+        bmsUpdatePriceBadge();
+        bmsRunFilters();
+      }
+    });
+    bmsManualPrice.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') bmsApplyManualPrice.click();
+    });
+  }
+
+  // ── Wire SHOWTIME range selects (use 'change' — fired when user picks a value) ──
+  if (bmsTimeFrom) {
+    bmsTimeFrom.addEventListener('change', () => {
+      state.bmsTimeFrom = bmsTimeFrom.value;
+      bmsRunFilters();
+    });
+  }
+  if (bmsTimeTo) {
+    bmsTimeTo.addEventListener('change', () => {
+      state.bmsTimeTo = bmsTimeTo.value;
+      bmsRunFilters();
+    });
+  }
+
+  // ── Wire city input (reload theaters on city change) ──
+  if (bmsCity) bmsCity.addEventListener('change', () => {
+    state.bmsSelectedArea     = 'All';
+    state.bmsSelectedLocality = '';
+    state.bmsSelectedTheater  = null;
+    state.bmsSelectedShowtime = null;
+    if (bmsAreaSelect) bmsAreaSelect.value = 'All';
+    bmsLoadTheaters();
+  });
+
+  // ── Initial BMS load ──
+  if (bmsAreaSelect) bmsAreaSelect.value = 'Central Pune';
+  bmsLoadTheaters();
+  bmsUpdatePriceBadge();
+
+  // ==========================================================
+  // BMS SEAT PREFERENCE WIRING
+  // ==========================================================
+  const bmsSeatPrefSummary = document.getElementById('bmsSeatPrefSummary');
+  const bmsClearSeatPref   = document.getElementById('bmsClearSeatPref');
+
+  function bmsBuildPrefSummary() {
+    const parts = [];
+    if (state.bmsSeatPosition) parts.push(state.bmsSeatPosition);
+    if (state.bmsSeatRow)      parts.push(state.bmsSeatRow);
+    return parts.length ? parts.join(' + ') : 'No preference';
+  }
+
+  function bmsUpdatePrefSummary() {
+    if (!bmsSeatPrefSummary) return;
+    const text = bmsBuildPrefSummary();
+    const hasPreference = !!(state.bmsSeatPosition || state.bmsSeatRow);
+    bmsSeatPrefSummary.textContent = text;
+    bmsSeatPrefSummary.classList.toggle('empty', !hasPreference);
+    if (bmsClearSeatPref) bmsClearSeatPref.style.display = hasPreference ? 'inline-block' : 'none';
+    updateCliPreviews();
+  }
+
+  // Wire position pills
+  document.querySelectorAll('.seat-pref-pill[data-group="position"]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const pref = pill.dataset.pref;
+      if (state.bmsSeatPosition === pref) {
+        // Toggle off — same as clearing preference
+        state.bmsSeatPosition = '';
+        pill.classList.remove('active');
+      } else {
+        state.bmsSeatPosition = pref;
+        document.querySelectorAll('.seat-pref-pill[data-group="position"]').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      }
+      bmsUpdatePrefSummary();
+    });
+  });
+
+  // Wire row type pills
+  document.querySelectorAll('.seat-pref-pill[data-group="row"]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const pref = pill.dataset.pref;
+      if (state.bmsSeatRow === pref) {
+        state.bmsSeatRow = '';
+        pill.classList.remove('active');
+      } else {
+        state.bmsSeatRow = pref;
+        document.querySelectorAll('.seat-pref-pill[data-group="row"]').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      }
+      bmsUpdatePrefSummary();
+    });
+  });
+
+  // Clear all preferences
+  if (bmsClearSeatPref) {
+    bmsClearSeatPref.addEventListener('click', () => {
+      state.bmsSeatPosition = '';
+      state.bmsSeatRow = '';
+      document.querySelectorAll('.seat-pref-pill').forEach(p => p.classList.remove('active'));
+      bmsUpdatePrefSummary();
+    });
+  }
 
   // BookMyShow Seat Count Stepper
   if (bmsMinusBtn && bmsPlusBtn && bmsSeatVal) {
@@ -457,10 +1001,16 @@
       payload.name = rbPassengerName ? rbPassengerName.value.trim() : 'Rahul Sharma';
       payload.age = rbPassengerAge ? parseInt(rbPassengerAge.value, 10) : 28;
     } else if (platform === 'bms') {
-      payload.city = (bmsCity && bmsCity.value.trim()) || 'Mumbai';
-      payload.show = (bmsMovie && bmsMovie.value.trim()) || 'Heart of the Beast';
-      payload.date = (bmsDate && bmsDate.value) || 'Tomorrow';
-      payload.seats = String(state.bmsSeatsCount || 2);
+      payload.city     = (bmsCity  && bmsCity.value.trim())  || 'Pune';
+      payload.show     = (bmsMovie && bmsMovie.value.trim()) || 'Heart of the Beast';
+      payload.date     = (bmsDate  && bmsDate.value)         || 'Tomorrow';
+      payload.seats    = String(state.bmsSeatsCount || 2);
+      payload.format   = state.bmsSelectedFormat  || '2D';
+      payload.theater  = state.bmsSelectedTheater || '';
+      payload.time     = state.bmsSelectedShowtime || '';
+      payload.maxPrice = state.bmsPriceMax || 300;
+      const prefParts  = [state.bmsSeatPosition, state.bmsSeatRow].filter(Boolean);
+      payload.seatPref = prefParts.join(','); // e.g. "Middle,Aisle" or "" for no preference
     } else if (platform === 'irctc') {
       payload.from = (irctcFrom && irctcFrom.value.trim().toUpperCase()) || 'CSMT';
       payload.to = (irctcTo && irctcTo.value.trim().toUpperCase()) || 'PUNE';

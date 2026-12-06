@@ -2008,3 +2008,642 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================
+   BMS ENHANCED FORM — SECTIONS, FORMAT, TIME, THEATER, PRICE
+   ========================================================== */
+
+/* ── Section Block Wrapper ── */
+.bms-section-block {
+  background: var(--bg-card-inner);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px 16px;
+  margin-bottom: 14px;
+  transition: border-color 0.2s;
+}
+.bms-section-block:hover {
+  border-color: rgba(248, 68, 100, 0.25);
+}
+
+.bms-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.bms-section-header .section-icon {
+  font-size: 15px;
+}
+.bms-section-header .section-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+.bms-section-header .section-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+/* ── FORMAT PILLS ── */
+.format-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.format-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-sans);
+}
+.format-pill:hover {
+  border-color: var(--accent-bms);
+  color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.08);
+}
+.format-pill.active {
+  border-color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.18);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(248, 68, 100, 0.3);
+}
+
+/* ── SHOWTIME RANGE ── */
+.showtime-range-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.time-range-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 110px;
+}
+.time-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.time-select {
+  min-width: 110px;
+}
+.time-range-arrow {
+  font-size: 18px;
+  color: var(--accent-bms);
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+.matched-shows-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: rgba(248, 68, 100, 0.1);
+  border: 1px solid rgba(248, 68, 100, 0.3);
+  font-size: 11px;
+  color: var(--accent-bms);
+  font-weight: 600;
+  white-space: nowrap;
+  margin-bottom: 2px;
+  flex-shrink: 0;
+}
+#bmsMatchedCount {
+  font-size: 14px;
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+/* ── AREA PILLS ── */
+.area-step-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+}
+.area-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 2px;
+}
+.area-pill {
+  padding: 6px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-sans);
+}
+.area-pill:hover {
+  border-color: rgba(248, 68, 100, 0.5);
+  color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.07);
+}
+.area-pill.active {
+  border-color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.15);
+  color: #fff;
+}
+
+/* ── THEATER CARDS ── */
+.theater-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 270px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(248,68,100,0.3) transparent;
+}
+.theater-loading {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 10px 0;
+  text-align: center;
+}
+.theater-card-item {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  cursor: pointer;
+  transition: all 0.18s;
+  position: relative;
+}
+.theater-card-item:hover {
+  border-color: rgba(248, 68, 100, 0.4);
+  background: rgba(248, 68, 100, 0.05);
+}
+.theater-card-item.selected {
+  border-color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.12);
+  box-shadow: 0 0 12px rgba(248, 68, 100, 0.2);
+}
+.theater-card-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+.theater-card-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.theater-card-location {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.theater-format-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(248, 68, 100, 0.12);
+  border: 1px solid rgba(248, 68, 100, 0.25);
+  color: var(--accent-bms);
+}
+.theater-showtimes-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.showtime-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-inner);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.showtime-chip:hover {
+  border-color: var(--accent-bms);
+  color: var(--accent-bms);
+}
+.showtime-chip.selected {
+  border-color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.2);
+  color: #fff;
+}
+.showtime-chip.filtered-out {
+  opacity: 0.28;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+.showtime-chip .chip-status {
+  font-size: 9.5px;
+  opacity: 0.7;
+  margin-left: 3px;
+}
+.theater-no-match {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 6px 0 2px;
+}
+
+/* ── PRICE RANGE PILLS ── */
+.price-range-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.price-range-pill {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-sans);
+}
+.price-range-pill:hover {
+  border-color: var(--accent-bms);
+  color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.07);
+}
+.price-range-pill.active {
+  border-color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.18);
+  color: #fff;
+  box-shadow: 0 0 8px rgba(248, 68, 100, 0.25);
+}
+
+/* ── MANUAL PRICE INPUT ── */
+.price-manual-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.manual-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.manual-price-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-input);
+}
+.rupee-sym {
+  padding: 0 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--bg-card-inner);
+  border-right: 1px solid var(--border-subtle);
+  line-height: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+#bmsManualPrice {
+  width: 90px;
+  padding: 7px 10px;
+  background: var(--bg-input);
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-size: 13px;
+  font-family: var(--font-sans);
+}
+.apply-manual-btn {
+  padding: 7px 14px;
+  background: rgba(248, 68, 100, 0.2);
+  border: none;
+  border-left: 1px solid var(--border-subtle);
+  color: var(--accent-bms);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: var(--font-sans);
+}
+.apply-manual-btn:hover {
+  background: rgba(248, 68, 100, 0.35);
+}
+
+/* ── ACTIVE PRICE BADGE ── */
+.active-price-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.active-price-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.active-price-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: rgba(248, 68, 100, 0.15);
+  border: 1px solid rgba(248, 68, 100, 0.35);
+  color: var(--accent-bms);
+}
+.seats-in-range {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* ── SUGGESTION / ERROR PANEL ── */
+.bms-suggestion-panel {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.07);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.suggestion-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.suggestion-icon {
+  font-size: 16px;
+}
+.suggestion-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+.suggestion-body {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.suggestion-body ul {
+  margin: 6px 0 0 14px;
+  padding: 0;
+  list-style: disc;
+}
+.suggestion-body ul li {
+  margin-bottom: 4px;
+}
+.suggestion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.suggest-action-btn {
+  padding: 6px 13px;
+  border-radius: 20px;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent-amber);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-sans);
+}
+.suggest-action-btn:hover {
+  background: rgba(245, 158, 11, 0.25);
+}
+.suggest-action-btn.primary-suggest {
+  background: rgba(248, 68, 100, 0.15);
+  border-color: rgba(248, 68, 100, 0.4);
+  color: var(--accent-bms);
+}
+.suggest-action-btn.primary-suggest:hover {
+  background: rgba(248, 68, 100, 0.28);
+}
+
+/* ==========================================================
+   AREA SELECT DROPDOWN + LOCALITY CHIPS
+   ========================================================== */
+
+.area-select-wrap {
+  margin-bottom: 2px;
+}
+.area-select-full {
+  width: 100%;
+}
+
+/* Style the optgroup labels */
+.area-select-full optgroup {
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* Locality filter row */
+.locality-filter-row {
+  margin-top: 2px;
+}
+.optional-hint {
+  font-size: 10px;
+  color: var(--text-dim);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.locality-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.locality-chip {
+  padding: 4px 11px;
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-sans);
+}
+.locality-chip:hover {
+  border-color: rgba(248, 68, 100, 0.4);
+  color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.06);
+}
+.locality-chip.active {
+  border-color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.14);
+  color: #fff;
+}
+
+/* Theater count hint beside step label */
+.theater-count-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+/* ==========================================================
+   SEAT PREFERENCE SECTION
+   ========================================================== */
+
+.seat-pref-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+.seat-pref-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 2px;
+}
+
+.seat-pref-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 14px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  background: var(--bg-input);
+  cursor: pointer;
+  transition: all 0.18s;
+  min-width: 72px;
+  font-family: var(--font-sans);
+  position: relative;
+}
+.seat-pref-pill:hover {
+  border-color: rgba(248, 68, 100, 0.45);
+  background: rgba(248, 68, 100, 0.06);
+  transform: translateY(-1px);
+}
+.seat-pref-pill.active {
+  border-color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.15);
+  box-shadow: 0 0 10px rgba(248, 68, 100, 0.25);
+}
+.seat-pref-pill.active::after {
+  content: '✓';
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 9px;
+  color: var(--accent-bms);
+  font-weight: 800;
+}
+.pref-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.pref-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+.pref-desc {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+/* Summary row */
+.seat-pref-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.pref-summary-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.pref-summary-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-bms);
+  background: rgba(248, 68, 100, 0.1);
+  border: 1px solid rgba(248, 68, 100, 0.25);
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+.pref-summary-value.empty {
+  color: var(--text-dim);
+  background: transparent;
+  border-color: var(--border-subtle);
+}
+.pref-clear-btn {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 2px 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-sans);
+}
+.pref-clear-btn:hover {
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+/* RedBus full-page link in the agent card */
+.rb-open-booking-link {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-redbus);
+  background: rgba(226,55,68,0.07);
+  border: 1px solid rgba(226,55,68,0.3);
+  border-radius: 8px;
+  padding: 9px 16px;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.rb-open-booking-link:hover {
+  background: rgba(226,55,68,0.15);
+  border-color: var(--accent-redbus);
+}

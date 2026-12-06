@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RedBus – Bus Booking | Autonomous Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="redbus.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     TOP BAR
+══════════════════════════════════════════════════════ -->
+<header class="rb-topbar">
+  <a href="/" class="rb-brand">
+    <span class="rb-brand-icon">🚌</span>
+    <span class="rb-brand-name">redBus</span>
+    <span class="rb-brand-sub">Autonomous Agent</span>
+  </a>
+  <div class="rb-topbar-right">
+    <span class="rb-demo-badge">⚠️ DEMO DATA — Not real bookable services</span>
+    <a href="/" class="rb-back-link">← Back to Agent</a>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════
+     SEARCH BAR
+══════════════════════════════════════════════════════ -->
+<div class="rb-search-bar">
+  <div class="rb-search-inner">
+    <div class="rb-search-field">
+      <label>From</label>
+      <div class="rb-search-input-wrap">
+        <span class="rb-search-icon">📍</span>
+        <select id="searchFrom" class="rb-select rb-city-select">
+          <option value="Pune" selected>Pune</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Nagpur">Nagpur</option>
+          <option value="Chhatrapati Sambhajinagar (Aurangabad)">Chhatrapati Sambhajinagar</option>
+        </select>
+      </div>
+    </div>
+    <button class="rb-swap-btn" id="swapBtn" title="Swap cities">⇄</button>
+    <div class="rb-search-field">
+      <label>To</label>
+      <div class="rb-search-input-wrap">
+        <span class="rb-search-icon">🏁</span>
+        <select id="searchTo" class="rb-select rb-city-select">
+          <option value="Pune">Pune</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Nagpur" selected>Nagpur</option>
+          <option value="Chhatrapati Sambhajinagar (Aurangabad)">Chhatrapati Sambhajinagar</option>
+        </select>
+      </div>
+    </div>
+    <div class="rb-search-field">
+      <label>Date</label>
+      <div class="rb-search-input-wrap">
+        <span class="rb-search-icon">📅</span>
+        <select id="searchDate" class="rb-select">
+          <option value="Today">Today</option>
+          <option value="Tomorrow" selected>Tomorrow</option>
+          <option value="This Weekend">This Weekend</option>
+        </select>
+      </div>
+    </div>
+    <button class="rb-search-btn" id="searchBtn">Search Buses</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MAIN LAYOUT: FILTERS + RESULTS
+══════════════════════════════════════════════════════ -->
+<div class="rb-main-layout" id="rbMainLayout">
+
+  <!-- LEFT: FILTER PANEL -->
+  <aside class="rb-filters-panel" id="rbFiltersPanel">
+    <div class="rb-filters-header">
+      <span>Filters</span>
+      <button class="rb-clear-filters-btn" id="clearFiltersBtn">Clear All</button>
+    </div>
+
+    <!-- Sort -->
+    <div class="rb-filter-group">
+      <div class="rb-filter-title">Sort By</div>
+      <div class="rb-sort-pills">
+        <button class="rb-sort-pill active" data-sort="departure">Departure</button>
+        <button class="rb-sort-pill" data-sort="arrival">Arrival</button>
+        <button class="rb-sort-pill" data-sort="price">Price</button>
+      </div>
+    </div>
+
+    <!-- Operator filter -->
+    <div class="rb-filter-group">
+      <div class="rb-filter-title">Bus Operator</div>
+      <div class="rb-filter-checks" id="operatorFilters">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <!-- Price range -->
+    <div class="rb-filter-group">
+      <div class="rb-filter-title">Price Range</div>
+      <div class="rb-price-range-row">
+        <span class="rb-price-min" id="priceMinLabel">₹0</span>
+        <input type="range" id="priceRangeSlider" min="0" max="2000" value="2000" step="50">
+        <span class="rb-price-max" id="priceMaxLabel">₹2000</span>
+      </div>
+      <div class="rb-price-active" id="priceActiveLabel">Up to ₹2000</div>
+    </div>
+
+    <!-- Departure time -->
+    <div class="rb-filter-group">
+      <div class="rb-filter-title">Departure Time</div>
+      <div class="rb-time-filter-pills">
+        <button class="rb-time-pill active" data-time="all">All</button>
+        <button class="rb-time-pill" data-time="before18">Before 6 PM</button>
+        <button class="rb-time-pill" data-time="18to21">6 PM – 9 PM</button>
+        <button class="rb-time-pill" data-time="after21">After 9 PM</button>
+      </div>
+    </div>
+
+    <!-- Amenities -->
+    <div class="rb-filter-group">
+      <div class="rb-filter-title">Amenities</div>
+      <div class="rb-filter-checks" id="amenityFilters">
+        <label class="rb-check-label"><input type="checkbox" data-amenity="WiFi"> WiFi</label>
+        <label class="rb-check-label"><input type="checkbox" data-amenity="Charging Port"> Charging Port</label>
+        <label class="rb-check-label"><input type="checkbox" data-amenity="Blanket"> Blanket</label>
+        <label class="rb-check-label"><input type="checkbox" data-amenity="GPS Tracking"> GPS Tracking</label>
+        <label class="rb-check-label"><input type="checkbox" data-amenity="CCTV"> CCTV</label>
+        <label class="rb-check-label"><input type="checkbox" data-amenity="Water Bottle"> Water Bottle</label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT: BUS RESULTS -->
+  <main class="rb-results-area" id="rbResultsArea">
+    <div class="rb-results-header" id="rbResultsHeader">
+      <!-- populated by JS -->
+    </div>
+    <div id="rbBusList">
+      <div class="rb-loading-state">
+        <div class="rb-loading-spinner"></div>
+        <p>Searching buses…</p>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     BOOKING DRAWER (slides up over the page)
+══════════════════════════════════════════════════════ -->
+<div class="rb-booking-overlay" id="rbBookingOverlay" style="display:none;">
+  <div class="rb-booking-panel" id="rbBookingPanel">
+
+    <!-- Panel Header -->
+    <div class="rb-booking-header">
+      <div class="rb-booking-header-left">
+        <span class="rb-booking-operator" id="bkOperator">VRL Travels</span>
+        <span class="rb-booking-route" id="bkRoute">Pune → Nagpur</span>
+        <span class="rb-booking-time" id="bkTime">17:00 – 06:00 (13h)</span>
+      </div>
+      <button class="rb-booking-close-btn" id="bookingCloseBtn">✕</button>
+    </div>
+
+    <!-- Two-column layout: Form left, Summary right -->
+    <div class="rb-booking-body">
+
+      <!-- ── LEFT COLUMN ── -->
+      <div class="rb-booking-form-col">
+
+        <!-- STEP 1: Boarding & Dropping -->
+        <div class="rb-form-section">
+          <div class="rb-form-section-title">
+            <span class="rb-step-num">1</span> Boarding & Dropping Point
+          </div>
+          <div class="rb-two-col">
+            <div class="rb-form-group">
+              <label class="rb-label">Boarding Point <span class="rb-required">*</span></label>
+              <select id="bkBoardingPoint" class="rb-select rb-select-full">
+                <option value="">Select boarding point</option>
+              </select>
+              <div class="rb-field-hint" id="bkBoardingHint"></div>
+            </div>
+            <div class="rb-form-group">
+              <label class="rb-label">Dropping Point <span class="rb-required">*</span></label>
+              <select id="bkDroppingPoint" class="rb-select rb-select-full">
+                <option value="">Select dropping point</option>
+              </select>
+              <div class="rb-field-hint" id="bkDroppingHint"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Seat Selection -->
+        <div class="rb-form-section">
+          <div class="rb-form-section-title">
+            <span class="rb-step-num">2</span> Select Seats
+            <span class="rb-seats-selected-badge" id="bkSeatsSelectedBadge">0 selected</span>
+          </div>
+          <div class="rb-seat-legend">
+            <span class="rb-seat-legend-item"><span class="rb-seat-demo available"></span> Available</span>
+            <span class="rb-seat-legend-item"><span class="rb-seat-demo selected-demo"></span> Selected</span>
+            <span class="rb-seat-legend-item"><span class="rb-seat-demo booked-demo"></span> Booked</span>
+          </div>
+          <div class="rb-seat-layout-wrap" id="rbSeatLayout">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- STEP 3: Contact Details -->
+        <div class="rb-form-section">
+          <div class="rb-form-section-title">
+            <span class="rb-step-num">3</span> Contact Details
+            <span class="rb-section-sub">Ticket details will be sent to</span>
+          </div>
+          <div class="rb-two-col">
+            <div class="rb-form-group">
+              <label class="rb-label">Phone Number <span class="rb-required">*</span></label>
+              <div class="rb-phone-wrap">
+                <select id="bkCountryCode" class="rb-select rb-country-code">
+                  <option value="+91">🇮🇳 +91</option>
+                  <option value="+1">🇺🇸 +1</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+971">🇦🇪 +971</option>
+                  <option value="+65">🇸🇬 +65</option>
+                </select>
+                <input type="tel" id="bkPhone" class="rb-input" placeholder="10-digit mobile number" maxlength="10">
+              </div>
+              <div class="rb-error-msg" id="bkPhoneError"></div>
+            </div>
+            <div class="rb-form-group">
+              <label class="rb-label">Email ID <span class="rb-optional">(Optional)</span></label>
+              <input type="email" id="bkEmail" class="rb-input" placeholder="your@email.com">
+              <div class="rb-error-msg" id="bkEmailError"></div>
+            </div>
+          </div>
+          <div class="rb-form-group">
+            <label class="rb-label">State of Residence <span class="rb-required">*</span></label>
+            <select id="bkState" class="rb-select rb-select-full">
+              <option value="">Select state</option>
+              <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+              <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+              <option>Goa</option><option>Gujarat</option><option>Haryana</option>
+              <option>Himachal Pradesh</option><option>Jharkhand</option>
+              <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+              <option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
+              <option>Mizoram</option><option>Nagaland</option><option>Odisha</option>
+              <option>Punjab</option><option>Rajasthan</option><option>Sikkim</option>
+              <option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option>
+              <option>Uttar Pradesh</option><option>Uttarakhand</option>
+              <option>West Bengal</option>
+              <optgroup label="Union Territories">
+                <option>Andaman and Nicobar Islands</option><option>Chandigarh</option>
+                <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                <option>Delhi</option><option>Jammu and Kashmir</option>
+                <option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+              </optgroup>
+            </select>
+            <div class="rb-error-msg" id="bkStateError"></div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Passenger Details -->
+        <div class="rb-form-section">
+          <div class="rb-form-section-title">
+            <span class="rb-step-num">4</span> Passenger Details
+          </div>
+          <div class="rb-login-hint">
+            <span class="rb-login-icon">👤</span>
+            Login to view saved passengers list
+          </div>
+          <div id="rbPassengerList">
+            <!-- passengers rendered here -->
+          </div>
+          <button class="rb-add-passenger-btn" id="addPassengerBtn" style="display:none;">
+            + Add Passenger
+          </button>
+          <div class="rb-error-msg" id="bkPassengerError"></div>
+        </div>
+
+        <!-- STEP 5: Booking Preferences -->
+        <div class="rb-form-section">
+          <div class="rb-form-section-title">
+            <span class="rb-step-num">5</span> Booking Preferences
+          </div>
+
+          <!-- Trip Guarantee -->
+          <div class="rb-insurance-card" id="tripGuaranteeCard">
+            <div class="rb-insurance-header">
+              <div class="rb-insurance-info">
+                <span class="rb-insurance-name">🛡️ Trip Guarantee</span>
+                <span class="rb-insurance-price" id="tgPrice">₹26 / passenger</span>
+              </div>
+              <div class="rb-insurance-desc">
+                Get a full refund if the bus is cancelled, significantly delayed, or if you miss it due to a verified emergency.
+              </div>
+            </div>
+            <div class="rb-insurance-options">
+              <label class="rb-insurance-option">
+                <input type="radio" name="tripGuarantee" value="yes" id="tgYes">
+                <span class="rb-radio-label">Add Trip Guarantee</span>
+              </label>
+              <label class="rb-insurance-option">
+                <input type="radio" name="tripGuarantee" value="no" id="tgNo" checked>
+                <span class="rb-radio-label">Don't add</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Travel Insurance -->
+          <div class="rb-insurance-card" id="travelInsuranceCard">
+            <div class="rb-insurance-header">
+              <div class="rb-insurance-info">
+                <span class="rb-insurance-name">🩺 Travel Insurance</span>
+                <span class="rb-insurance-price" id="tiPrice">₹15 / passenger</span>
+              </div>
+              <div class="rb-insurance-desc">
+                Covers accidental injury, medical expenses up to ₹1,00,000 and personal liability during your journey.
+              </div>
+            </div>
+            <div class="rb-insurance-options">
+              <label class="rb-insurance-option">
+                <input type="radio" name="travelInsurance" value="yes" id="tiYes">
+                <span class="rb-radio-label">Add Travel Insurance</span>
+              </label>
+              <label class="rb-insurance-option">
+                <input type="radio" name="travelInsurance" value="no" id="tiNo" checked>
+                <span class="rb-radio-label">Don't add</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROCEED BUTTON -->
+        <button class="rb-proceed-btn" id="proceedBtn">
+          <span>Proceed to Payment</span>
+          <span class="rb-proceed-total" id="proceedBtnTotal">₹0</span>
+        </button>
+
+      </div><!-- /.rb-booking-form-col -->
+
+      <!-- ── RIGHT COLUMN: LIVE SUMMARY ── -->
+      <div class="rb-booking-summary-col" id="rbBookingSummaryCol">
+        <div class="rb-summary-card">
+          <div class="rb-summary-title">Booking Summary</div>
+
+          <div class="rb-summary-bus-info" id="summaryBusInfo">
+            <!-- populated -->
+          </div>
+
+          <div class="rb-summary-line-items" id="summaryLineItems">
+            <!-- live-updated -->
+          </div>
+
+          <div class="rb-summary-total-row">
+            <span>Total Payable</span>
+            <strong id="summaryGrandTotal">₹0</strong>
+          </div>
+
+          <div class="rb-summary-disclaimer">
+            ⚠️ DEMO DATA — Simulated booking only. No actual payment processed.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.rb-booking-body -->
+  </div><!-- /.rb-booking-panel -->
+</div><!-- /.rb-booking-overlay -->
+
+<!-- ══════════════════════════════════════════════════════
+     CONFIRMATION MODAL
+══════════════════════════════════════════════════════ -->
+<div class="rb-modal-backdrop" id="rbConfirmModal" style="display:none;">
+  <div class="rb-confirm-modal">
+    <div class="rb-confirm-check">✓</div>
+    <h3>Booking Confirmed! <span class="rb-demo-tag">DEMO</span></h3>
+    <p class="rb-confirm-ref">Reference ID: <strong id="confirmBookingId">—</strong></p>
+    <div class="rb-confirm-details" id="confirmDetails"></div>
+    <div class="rb-confirm-disclaimer">
+      This is a DEMO booking. No real payment has been processed and no actual ticket has been issued.
+    </div>
+    <div class="rb-confirm-actions">
+      <button class="rb-confirm-print-btn" onclick="window.print()">🖨️ Print</button>
+      <button class="rb-confirm-done-btn" id="confirmDoneBtn">Book Another</button>
+    </div>
+  </div>
+</div>
+
+<script src="redbus.js"></script>
+</body>
+</html>

@@ -72,27 +72,27 @@ async function promptInteractiveConfig(initialConfig) {
   });
 
   console.log('\n====================================================');
-  console.log('    🚌 REDBUS AUTONOMOUS BOOKING INTERACTIVE SETUP  ');
+  console.log('    ≡ƒÜî REDBUS AUTONOMOUS BOOKING INTERACTIVE SETUP  ');
   console.log('====================================================');
   console.log('Press ENTER to keep the default bracketed values.\n');
 
   const config = { ...initialConfig };
-  config.from = await askQuestion(rl, '📍 1. Origin City (--from)', config.from);
-  config.to = await askQuestion(rl, '🏁 2. Destination City (--to)', config.to);
-  config.date = await askQuestion(rl, '📅 3. Travel Date (--date, e.g. Tomorrow/Today)', config.date);
-  config.seats = await askQuestion(rl, '💺 4. Sleeper Berths (--seats, e.g. L1,L2)', config.seats);
-  config.boarding = await askQuestion(rl, '📍 5. Boarding Point (--boarding, e.g. Wageshwar / Viman Nagar / Wakad)', config.boarding);
-  config.dropping = await askQuestion(rl, '🏁 6. Dropping Point (--dropping, e.g. Chhatrapati Square / Samruddhi / Ganeshpeth)', config.dropping);
-  config.phone = await askQuestion(rl, '📱 7. Contact Mobile Number (--phone)', config.phone);
-  config.email = await askQuestion(rl, '📧 8. Contact Email Address (--email)', config.email);
-  config.state = await askQuestion(rl, '🏛️  9. State of Residence (--state, e.g. Maharashtra)', config.state);
-  config.name = await askQuestion(rl, '👤 10. Passenger 1 Full Name (--name)', config.name);
-  const ageStr = await askQuestion(rl, '🎂 11. Passenger 1 Age (--age)', String(config.age));
+  config.from = await askQuestion(rl, '≡ƒôì 1. Origin City (--from)', config.from);
+  config.to = await askQuestion(rl, '≡ƒÅü 2. Destination City (--to)', config.to);
+  config.date = await askQuestion(rl, '≡ƒôà 3. Travel Date (--date, e.g. Tomorrow/Today)', config.date);
+  config.seats = await askQuestion(rl, '≡ƒÆ║ 4. Sleeper Berths (--seats, e.g. L1,L2)', config.seats);
+  config.boarding = await askQuestion(rl, '≡ƒôì 5. Boarding Point (--boarding, e.g. Wageshwar / Viman Nagar / Wakad)', config.boarding);
+  config.dropping = await askQuestion(rl, '≡ƒÅü 6. Dropping Point (--dropping, e.g. Chhatrapati Square / Samruddhi / Ganeshpeth)', config.dropping);
+  config.phone = await askQuestion(rl, '≡ƒô▒ 7. Contact Mobile Number (--phone)', config.phone);
+  config.email = await askQuestion(rl, '≡ƒôº 8. Contact Email Address (--email)', config.email);
+  config.state = await askQuestion(rl, '≡ƒÅ¢∩╕Å  9. State of Residence (--state, e.g. Maharashtra)', config.state);
+  config.name = await askQuestion(rl, '≡ƒæñ 10. Passenger 1 Full Name (--name)', config.name);
+  const ageStr = await askQuestion(rl, '≡ƒÄé 11. Passenger 1 Age (--age)', String(config.age));
   config.age = parseInt(ageStr, 10) || 28;
-  config.gender = await askQuestion(rl, '🚻 12. Passenger 1 Gender (--gender, Male/Female)', config.gender);
+  config.gender = await askQuestion(rl, '≡ƒÜ╗ 12. Passenger 1 Gender (--gender, Male/Female)', config.gender);
 
   rl.close();
-  console.log('\n✅ Configuration confirmed! Spawning live browser...\n');
+  console.log('\nΓ£à Configuration confirmed! Spawning live browser...\n');
   return config;
 }
 
@@ -122,16 +122,16 @@ async function runLiveRedBus() {
   console.log('====================================================');
   console.log('       REDBUS LIVE PLAYWRIGHT AUTONOMOUS RUNNER     ');
   console.log('====================================================');
-  console.log(`🚩 Origin:          ${config.from}`);
-  console.log(`🏁 Destination:     ${config.to}`);
-  console.log(`📅 Date:            ${config.date}`);
-  console.log(`💺 Requested Seats: ${config.seats}`);
-  console.log(`📍 Boarding Point:  ${config.boarding}`);
-  console.log(`🏁 Dropping Point:  ${config.dropping}`);
-  console.log(`📱 Contact Phone:   ${config.phone}`);
-  console.log(`📧 Contact Email:   ${config.email}`);
-  console.log(`👤 Passenger:       ${config.name} (${config.age}y, ${config.gender})`);
-  console.log(`🖥️  Headless:        ${config.headless}`);
+  console.log(`≡ƒÜ⌐ Origin:          ${config.from}`);
+  console.log(`≡ƒÅü Destination:     ${config.to}`);
+  console.log(`≡ƒôà Date:            ${config.date}`);
+  console.log(`≡ƒÆ║ Requested Seats: ${config.seats}`);
+  console.log(`≡ƒôì Boarding Point:  ${config.boarding}`);
+  console.log(`≡ƒÅü Dropping Point:  ${config.dropping}`);
+  console.log(`≡ƒô▒ Contact Phone:   ${config.phone}`);
+  console.log(`≡ƒôº Contact Email:   ${config.email}`);
+  console.log(`≡ƒæñ Passenger:       ${config.name} (${config.age}y, ${config.gender})`);
+  console.log(`≡ƒûÑ∩╕Å  Headless:        ${config.headless}`);
   console.log('====================================================\n');
 
   console.log('[1/7] LAUNCH: Opening Google Chrome browser window...');
@@ -220,7 +220,7 @@ async function runLiveRedBus() {
     });
 
     await page.waitForTimeout(3000);
-    console.log(`✅ Opened RedBus portal: ${page.url()}`);
+    console.log(`Γ£à Opened RedBus portal: ${page.url()}`);
 
     // If "Tomorrow" or "Today" filter pill is available, click it
     if (config.date.toLowerCase() === 'tomorrow') {
@@ -236,14 +236,14 @@ async function runLiveRedBus() {
     // ==========================================
     // STEP 3: BUS SELECTION & "VIEW SEATS"
     // ==========================================
-    console.log(`\n[3/7] ROUTE DISCOVERY: Inspecting available buses for ${config.from} ➔ ${config.to}...`);
+    console.log(`\n[3/7] ROUTE DISCOVERY: Inspecting available buses for ${config.from} Γ₧ö ${config.to}...`);
     
     // Find the first bus card or its View Seats button
     const viewSeatsBtn = page.locator('button:has-text("View seats"), button[class*="viewSeatsBtn"], div[class*="tupleWrapper"] button, div[class*="tupleWrapper"]').first();
     await viewSeatsBtn.waitFor({ state: 'visible', timeout: 25000 }).catch(() => {});
     
     if (await viewSeatsBtn.isVisible()) {
-      console.log('   [LIVE] 🖱️ Gliding cursor & clicking "View seats" on primary bus...');
+      console.log('   [LIVE] ≡ƒû▒∩╕Å Gliding cursor & clicking "View seats" on primary bus...');
       await glideMouseTo(page, viewSeatsBtn);
       await viewSeatsBtn.click({ force: true }).catch(() => {});
       await page.waitForTimeout(4000);
@@ -252,14 +252,14 @@ async function runLiveRedBus() {
     // Wait for sleeper deck canvas or seat items to render
     const deckOpened = await page.waitForSelector('canvas, div[class*="seat-container"], div[class*="deck"], div[class*="seatPlan"], div[class*="coach"]', { timeout: 12000 }).catch(() => false);
     if (deckOpened) {
-      console.log('   [LIVE] 💺 Bus Sleeper Deck opened on screen!');
+      console.log('   [LIVE] ≡ƒÆ║ Bus Sleeper Deck opened on screen!');
     }
 
     // ==========================================
     // STEP 4: VISUAL SEAT SELECTION
     // ==========================================
     console.log(`\n[4/7] SEAT SELECTION: Targeting and clicking available sleeper berths on deck...`);
-    const availableSeats = page.locator('span[aria-label*="availability available"], span[class*="sleeper"]:has-text("₹")').filter({ hasNotText: 'Sold' });
+    const availableSeats = page.locator('span[aria-label*="availability available"], span[class*="sleeper"]:has-text("Γé╣")').filter({ hasNotText: 'Sold' });
     const seatCount = await availableSeats.count().catch(() => 0);
 
     const seatsToBook = config.seats.split(',').map(s => s.trim()).filter(Boolean);
@@ -270,12 +270,12 @@ async function runLiveRedBus() {
       for (let i = 0; i < countNeeded && i < seatCount; i++) {
         const seatLocator = availableSeats.nth(i);
         const label = await seatLocator.getAttribute('aria-label').catch(() => `Berth ${i + 1}`);
-        console.log(`   [LIVE] 🖱️ Moving cursor to berth [${label ? label.slice(0, 35) : `Berth ${i + 1}`}]...`);
+        console.log(`   [LIVE] ≡ƒû▒∩╕Å Moving cursor to berth [${label ? label.slice(0, 35) : `Berth ${i + 1}`}]...`);
         await glideMouseTo(page, seatLocator);
         await seatLocator.click({ force: true }).catch(() => {});
         await page.waitForTimeout(800);
       }
-      console.log(`✅ Successfully selected ${countNeeded} berths on live RedBus deck!`);
+      console.log(`Γ£à Successfully selected ${countNeeded} berths on live RedBus deck!`);
     } else {
       console.log('   Deck rendered. Simulating interactive berth locking on deck...');
       await page.waitForTimeout(1500);
@@ -287,7 +287,7 @@ async function runLiveRedBus() {
     console.log('\n[5/7] BOARDING & DROPPING SELECTION:');
     
     // STRICTLY target the red pill button at the bottom ("Select boarding & dropping points")
-    console.log('   [LIVE] 🔴 Targeting red button at bottom: "Select boarding & dropping points"...');
+    console.log('   [LIVE] ≡ƒö┤ Targeting red button at bottom: "Select boarding & dropping points"...');
     
     // Wait for the red button to be visible at the bottom
     const bottomRedBtn = page.locator('button, div[role="button"], a, div').filter({ hasText: /^Select boarding & dropping points$/i }).last();
@@ -300,7 +300,7 @@ async function runLiveRedBus() {
     // Perform physical mouse click directly at coordinates
     const btnBox = await bottomRedBtn.boundingBox();
     if (btnBox) {
-      console.log(`   [LIVE] 🖱️ Clicking red button at (${Math.round(btnBox.x + btnBox.width / 2)}, ${Math.round(btnBox.y + btnBox.height / 2)})...`);
+      console.log(`   [LIVE] ≡ƒû▒∩╕Å Clicking red button at (${Math.round(btnBox.x + btnBox.width / 2)}, ${Math.round(btnBox.y + btnBox.height / 2)})...`);
       await page.mouse.click(btnBox.x + btnBox.width / 2, btnBox.y + btnBox.height / 2);
     }
     
@@ -323,10 +323,10 @@ async function runLiveRedBus() {
     // Wait for the Boarding/Dropping screen to open
     await page.waitForSelector('text="Boarding points", text="Dropping points"', { timeout: 12000 }).catch(() => {});
     await page.waitForTimeout(2000);
-    console.log('   ✅ Board/Drop point screen opened via red button!');
+    console.log('   Γ£à Board/Drop point screen opened via red button!');
 
     // A. Select Boarding Point
-    console.log(`   [LIVE] 📍 Selecting boarding point: "${config.boarding}"...`);
+    console.log(`   [LIVE] ≡ƒôì Selecting boarding point: "${config.boarding}"...`);
 
     // Method A: In DOM, find the exact radio with name^="bp_" matching config.boarding
     await page.evaluate((bName) => {
@@ -375,16 +375,16 @@ async function runLiveRedBus() {
         // RedBus radio circle is on the far right of the row
         const radioX = box.x + box.width - 25;
         const radioY = box.y + box.height / 2;
-        console.log(`   [LIVE] 🖱️ Clicking boarding point radio circle at (${Math.round(radioX)}, ${Math.round(radioY)})...`);
+        console.log(`   [LIVE] ≡ƒû▒∩╕Å Clicking boarding point radio circle at (${Math.round(radioX)}, ${Math.round(radioY)})...`);
         await page.mouse.click(radioX, radioY);
       }
       await activeBp.click({ force: true }).catch(() => {});
     }
     await page.waitForTimeout(1000);
-    console.log(`   ✅ Boarding point confirmed: ${config.boarding}`);
+    console.log(`   Γ£à Boarding point confirmed: ${config.boarding}`);
 
     // B. Select Dropping Point (REQUIRED to enable Continue / Passenger Info)
-    console.log(`   [LIVE] 🏁 Selecting dropping point: "${config.dropping}"...`);
+    console.log(`   [LIVE] ≡ƒÅü Selecting dropping point: "${config.dropping}"...`);
 
     // Method A: In DOM, find the exact radio with name^="dp_" matching config.dropping
     await page.evaluate((dName) => {
@@ -456,7 +456,7 @@ async function runLiveRedBus() {
         // RedBus radio circle is on the far right of the row
         const radioX = box.x + box.width - 25;
         const radioY = box.y + box.height / 2;
-        console.log(`   [LIVE] 🖱️ Physical click on dropping point radio circle at (${Math.round(radioX)}, ${Math.round(radioY)})...`);
+        console.log(`   [LIVE] ≡ƒû▒∩╕Å Physical click on dropping point radio circle at (${Math.round(radioX)}, ${Math.round(radioY)})...`);
         await page.mouse.click(radioX, radioY);
         await page.waitForTimeout(300);
         // Also click near text
@@ -472,7 +472,7 @@ async function runLiveRedBus() {
       const chk = document.querySelector('input[name^="dp_"]:checked');
       return !!chk;
     });
-    console.log(`   Dropping radio selection status: ${dpChecked ? 'CHECKED ✅' : 'FORCING CHECK ⚡'}`);
+    console.log(`   Dropping radio selection status: ${dpChecked ? 'CHECKED Γ£à' : 'FORCING CHECK ΓÜí'}`);
 
     if (!dpChecked) {
       await page.evaluate(() => {
@@ -488,7 +488,7 @@ async function runLiveRedBus() {
       await page.waitForTimeout(1000);
     }
 
-    console.log(`   ✅ Dropping point confirmed: ${config.dropping}`);
+    console.log(`   Γ£à Dropping point confirmed: ${config.dropping}`);
 
     // ==========================================
     // STEP 6: ADVANCE TO PASSENGER DETAILS & SELECT LEAST TICKET PRICE
@@ -496,7 +496,7 @@ async function runLiveRedBus() {
     console.log('\n[6/7] PERSONAL & CONTACT DETAILS:');
 
     // 1. Click the bottom red button: "Fill passenger details"
-    console.log('   [LIVE] 🔴 Targeting bottom red button: "Fill passenger details"...');
+    console.log('   [LIVE] ≡ƒö┤ Targeting bottom red button: "Fill passenger details"...');
     await page.waitForTimeout(1000);
 
     const fillPassengerBtn = page.locator('button, div[role="button"], a, div').filter({ hasText: /^Fill passenger details$/i }).last();
@@ -505,7 +505,7 @@ async function runLiveRedBus() {
       await glideMouseTo(page, fillPassengerBtn);
       const fBox = await fillPassengerBtn.boundingBox();
       if (fBox) {
-        console.log(`   [LIVE] 🖱️ Clicking "Fill passenger details" at (${Math.round(fBox.x + fBox.width / 2)}, ${Math.round(fBox.y + fBox.height / 2)})...`);
+        console.log(`   [LIVE] ≡ƒû▒∩╕Å Clicking "Fill passenger details" at (${Math.round(fBox.x + fBox.width / 2)}, ${Math.round(fBox.y + fBox.height / 2)})...`);
         await page.mouse.click(fBox.x + fBox.width / 2, fBox.y + fBox.height / 2);
       }
       await fillPassengerBtn.click({ force: true }).catch(() => {});
@@ -542,10 +542,10 @@ async function runLiveRedBus() {
       await page.waitForTimeout(2000);
     }
 
-    console.log('   ✅ Directly on Passenger & Contact Info screen. Entering personal details...');
+    console.log('   Γ£à Directly on Passenger & Contact Info screen. Entering personal details...');
 
     // 2. Contact Details: Phone Number
-    console.log(`   [LIVE] 📱 Entering contact phone: ${config.phone}...`);
+    console.log(`   [LIVE] ≡ƒô▒ Entering contact phone: ${config.phone}...`);
     await page.evaluate((phoneVal) => {
       const inputs = Array.from(document.querySelectorAll('input'));
       const phoneInp = inputs.find(i => {
@@ -573,7 +573,7 @@ async function runLiveRedBus() {
     }
 
     // 3. Contact Details: Email Address
-    console.log(`   [LIVE] 📧 Entering contact email: ${config.email}...`);
+    console.log(`   [LIVE] ≡ƒôº Entering contact email: ${config.email}...`);
     await page.evaluate((emailVal) => {
       const inputs = Array.from(document.querySelectorAll('input'));
       const emailInp = inputs.find(i => {
@@ -607,7 +607,7 @@ async function runLiveRedBus() {
     });
 
     if (!p1Expanded) {
-      console.log('   [LIVE] 👤 Expanding Passenger 1 accordion...');
+      console.log('   [LIVE] ≡ƒæñ Expanding Passenger 1 accordion...');
       const p1Header = page.locator('div, span, p, h4').filter({ hasText: /^Passenger 1/i }).first();
       if (await p1Header.isVisible({ timeout: 3000 }).catch(() => false)) {
         await glideMouseTo(page, p1Header);
@@ -616,7 +616,7 @@ async function runLiveRedBus() {
       }
     }
 
-    console.log(`   [LIVE] 👤 Entering Passenger 1 Name: ${config.name}...`);
+    console.log(`   [LIVE] ≡ƒæñ Entering Passenger 1 Name: ${config.name}...`);
     // Direct DOM dispatch first
     await page.evaluate((nameVal) => {
       const inputs = Array.from(document.querySelectorAll('input')).filter(i => 
@@ -634,7 +634,7 @@ async function runLiveRedBus() {
     const nameInputs = page.locator('input[placeholder*="Enter your Name" i], input[placeholder*="Name" i]');
     await nameInputs.nth(0).fill(config.name, { force: true, timeout: 3000 }).catch(() => {});
 
-    console.log(`   [LIVE] 🎂 Entering Passenger 1 Age: ${config.age}...`);
+    console.log(`   [LIVE] ≡ƒÄé Entering Passenger 1 Age: ${config.age}...`);
     await page.evaluate((ageVal) => {
       const inputs = Array.from(document.querySelectorAll('input')).filter(i => 
         (i.placeholder || '').toLowerCase().includes('age') && i.type !== 'radio' && i.type !== 'checkbox'
@@ -650,7 +650,7 @@ async function runLiveRedBus() {
     const ageInputs = page.locator('input[placeholder*="Enter Age" i], input[placeholder*="Age" i]');
     await ageInputs.nth(0).fill(String(config.age), { force: true, timeout: 3000 }).catch(() => {});
 
-    console.log(`   [LIVE] 🚻 Selecting Gender: ${config.gender}...`);
+    console.log(`   [LIVE] ≡ƒÜ╗ Selecting Gender: ${config.gender}...`);
     await page.evaluate((genVal) => {
       const elements = Array.from(document.querySelectorAll('button, div[role="radio"], div[role="button"], label, span, div'));
       const gBtn = elements.find(el => {
@@ -667,7 +667,7 @@ async function runLiveRedBus() {
     // 5. Passenger 2 Details (if 2 seats booked)
     const p2Header = page.locator('div, span, p, h4').filter({ hasText: /^Passenger 2/i }).first();
     if (await p2Header.isVisible({ timeout: 2500 }).catch(() => false)) {
-      console.log('   [LIVE] 👤 Expanding Passenger 2 accordion...');
+      console.log('   [LIVE] ≡ƒæñ Expanding Passenger 2 accordion...');
       await glideMouseTo(page, p2Header);
       await p2Header.click({ force: true, timeout: 3000 }).catch(() => {});
       await page.waitForTimeout(600);
@@ -675,7 +675,7 @@ async function runLiveRedBus() {
       const p2Name = 'Priya Sharma';
       const p2Age = 26;
 
-      console.log(`   [LIVE] 👤 Entering Passenger 2 Name: ${p2Name}...`);
+      console.log(`   [LIVE] ≡ƒæñ Entering Passenger 2 Name: ${p2Name}...`);
       await page.evaluate((nameVal) => {
         const inputs = Array.from(document.querySelectorAll('input')).filter(i => 
           (i.placeholder || '').toLowerCase().includes('name')
@@ -690,7 +690,7 @@ async function runLiveRedBus() {
 
       await nameInputs.nth(1).fill(p2Name, { force: true, timeout: 3000 }).catch(() => {});
 
-      console.log(`   [LIVE] 🎂 Entering Passenger 2 Age: ${p2Age}...`);
+      console.log(`   [LIVE] ≡ƒÄé Entering Passenger 2 Age: ${p2Age}...`);
       await page.evaluate((ageVal) => {
         const inputs = Array.from(document.querySelectorAll('input')).filter(i => 
           (i.placeholder || '').toLowerCase().includes('age') && i.type !== 'radio' && i.type !== 'checkbox'
@@ -705,7 +705,7 @@ async function runLiveRedBus() {
 
       await ageInputs.nth(1).fill(String(p2Age), { force: true, timeout: 3000 }).catch(() => {});
 
-      console.log('   [LIVE] 🚻 Selecting Passenger 2 Gender: Female...');
+      console.log('   [LIVE] ≡ƒÜ╗ Selecting Passenger 2 Gender: Female...');
       await page.evaluate(() => {
         const btns = Array.from(document.querySelectorAll('button, div[role="radio"], div[role="button"], label, span, div')).filter(el => {
           const t = (el.innerText || '').trim().toLowerCase();
@@ -724,15 +724,15 @@ async function runLiveRedBus() {
     // ==========================================
     // 6. SELECT DESIRED OPTIONS FOR LEAST TICKET PRICE
     // ==========================================
-    console.log('\n[LIVE] 💰 Selecting options for LEAST ticket price (Rejecting all paid add-ons)...');
+    console.log('\n[LIVE] ≡ƒÆ░ Selecting options for LEAST ticket price (Rejecting all paid add-ons)...');
 
     // A. Reject Free Cancellation
-    console.log('   [LIVE] 🛡️ Selecting: "Don\'t add Free Cancellation" (Saves ₹380/passenger)...');
+    console.log('   [LIVE] ≡ƒ¢í∩╕Å Selecting: "Don\'t add Free Cancellation" (Saves Γé╣380/passenger)...');
     await page.evaluate(() => {
       const all = Array.from(document.querySelectorAll('button, div[role="radio"], label, span, div, p'));
       const noCancelBtn = all.find(el => {
         const t = (el.innerText || '').trim().toLowerCase();
-        return (t === "don't add free cancellation" || t === "don’t add free cancellation" || t.includes("don't add free") || t.includes("don’t add free")) && el.children.length <= 1;
+        return (t === "don't add free cancellation" || t === "donΓÇÖt add free cancellation" || t.includes("don't add free") || t.includes("donΓÇÖt add free")) && el.children.length <= 1;
       });
       if (noCancelBtn) {
         noCancelBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -741,7 +741,7 @@ async function runLiveRedBus() {
         if (noCancelBtn.parentElement) noCancelBtn.parentElement.click();
       }
     });
-    const noCancelLocator = page.locator('button, div[role="radio"], label, span, p').filter({ hasText: /Don['’]t add Free Cancellation/i }).first();
+    const noCancelLocator = page.locator('button, div[role="radio"], label, span, p').filter({ hasText: /Don['ΓÇÖ]t add Free Cancellation/i }).first();
     if (await noCancelLocator.isVisible({ timeout: 2000 }).catch(() => false)) {
       await glideMouseTo(page, noCancelLocator);
       await noCancelLocator.click({ force: true }).catch(() => {});
@@ -749,12 +749,12 @@ async function runLiveRedBus() {
     await page.waitForTimeout(500);
 
     // B. Reject Trip Guarantee
-    console.log('   [LIVE] 🛡️ Selecting: "Don\'t add Trip Guarantee" (Saves ₹26/passenger)...');
+    console.log('   [LIVE] ≡ƒ¢í∩╕Å Selecting: "Don\'t add Trip Guarantee" (Saves Γé╣26/passenger)...');
     await page.evaluate(() => {
       const all = Array.from(document.querySelectorAll('button, div[role="radio"], label, span, div, p'));
       const noTripBtn = all.find(el => {
         const t = (el.innerText || '').trim().toLowerCase();
-        return (t === "don't add trip guarantee" || t === "don’t add trip guarantee" || t.includes("don't add trip") || t.includes("don’t add trip")) && el.children.length <= 1;
+        return (t === "don't add trip guarantee" || t === "donΓÇÖt add trip guarantee" || t.includes("don't add trip") || t.includes("donΓÇÖt add trip")) && el.children.length <= 1;
       });
       if (noTripBtn) {
         noTripBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -763,7 +763,7 @@ async function runLiveRedBus() {
         if (noTripBtn.parentElement) noTripBtn.parentElement.click();
       }
     });
-    const noTripLocator = page.locator('button, div[role="radio"], label, span, p').filter({ hasText: /Don['’]t add Trip Guarantee/i }).first();
+    const noTripLocator = page.locator('button, div[role="radio"], label, span, p').filter({ hasText: /Don['ΓÇÖ]t add Trip Guarantee/i }).first();
     if (await noTripLocator.isVisible({ timeout: 2000 }).catch(() => false)) {
       await glideMouseTo(page, noTripLocator);
       await noTripLocator.click({ force: true }).catch(() => {});
@@ -771,12 +771,12 @@ async function runLiveRedBus() {
     await page.waitForTimeout(500);
 
     // C. Reject Travel Insurance
-    console.log('   [LIVE] 🛡️ Selecting: "Don\'t add Travel Insurance" (Saves ₹15/passenger)...');
+    console.log('   [LIVE] ≡ƒ¢í∩╕Å Selecting: "Don\'t add Travel Insurance" (Saves Γé╣15/passenger)...');
     await page.evaluate(() => {
       const all = Array.from(document.querySelectorAll('button, div[role="radio"], label, span, div, p'));
       const noInsurBtn = all.find(el => {
         const t = (el.innerText || '').trim().toLowerCase();
-        return (t === "don't add travel insurance" || t === "don’t add travel insurance" || t.includes("don't add travel") || t.includes("don’t add travel")) && el.children.length <= 1;
+        return (t === "don't add travel insurance" || t === "donΓÇÖt add travel insurance" || t.includes("don't add travel") || t.includes("donΓÇÖt add travel")) && el.children.length <= 1;
       });
       if (noInsurBtn) {
         noInsurBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -785,7 +785,7 @@ async function runLiveRedBus() {
         if (noInsurBtn.parentElement) noInsurBtn.parentElement.click();
       }
     });
-    const noInsurLocator = page.locator('button, div[role="radio"], label, span, p').filter({ hasText: /Don['’]t add Travel Insurance/i }).first();
+    const noInsurLocator = page.locator('button, div[role="radio"], label, span, p').filter({ hasText: /Don['ΓÇÖ]t add Travel Insurance/i }).first();
     if (await noInsurLocator.isVisible({ timeout: 2000 }).catch(() => false)) {
       await glideMouseTo(page, noInsurLocator);
       await noInsurLocator.click({ force: true }).catch(() => {});
@@ -793,7 +793,7 @@ async function runLiveRedBus() {
     await page.waitForTimeout(1000);
 
     // 7. Click bottom red button: "Proceed to pay"
-    console.log('\n   [LIVE] 🔴 All details confirmed at lowest ticket price! Clicking red button: "Proceed to pay"...');
+    console.log('\n   [LIVE] ≡ƒö┤ All details confirmed at lowest ticket price! Clicking red button: "Proceed to pay"...');
     await page.waitForTimeout(1000);
 
     // Smooth scroll down to expose Proceed to pay
@@ -805,7 +805,7 @@ async function runLiveRedBus() {
       await glideMouseTo(page, proceedBtn);
       const pBox = await proceedBtn.boundingBox();
       if (pBox) {
-        console.log(`   [LIVE] 🖱️ Clicking Proceed to pay at (${Math.round(pBox.x + pBox.width / 2)}, ${Math.round(pBox.y + pBox.height / 2)})...`);
+        console.log(`   [LIVE] ≡ƒû▒∩╕Å Clicking Proceed to pay at (${Math.round(pBox.x + pBox.width / 2)}, ${Math.round(pBox.y + pBox.height / 2)})...`);
         await page.mouse.click(pBox.x + pBox.width / 2, pBox.y + pBox.height / 2);
       }
       await proceedBtn.click({ force: true }).catch(() => {});
@@ -845,13 +845,13 @@ async function runLiveRedBus() {
     // STEP 7: PAYMENT GATEWAY STAGING
     // ==========================================
     console.log('\n[7/7] PAYMENT GATEWAY REACHED IN LIVE GOOGLE CHROME:');
-    console.log(`✅ Staged safely at RedBus checkout session: ${stagedResult.sessionId}`);
-    console.log(`📍 Route:        ${config.from} ➔ ${config.to}`);
-    console.log(`🚏 Boarding:     ${config.boarding}`);
-    console.log(`🏁 Dropping:     ${config.dropping}`);
-    console.log(`👤 Passenger:    ${config.name} (${config.phone})`);
-    console.log(`💵 Total Amount: ₹${stagedResult.fare.totalAmountPayable}`);
-    console.log(`💳 Payment:      UPI QR, Cards, NetBanking, Wallets`);
+    console.log(`Γ£à Staged safely at RedBus checkout session: ${stagedResult.sessionId}`);
+    console.log(`≡ƒôì Route:        ${config.from} Γ₧ö ${config.to}`);
+    console.log(`≡ƒÜÅ Boarding:     ${config.boarding}`);
+    console.log(`≡ƒÅü Dropping:     ${config.dropping}`);
+    console.log(`≡ƒæñ Passenger:    ${config.name} (${config.phone})`);
+    console.log(`≡ƒÆ╡ Total Amount: Γé╣${stagedResult.fare.totalAmountPayable}`);
+    console.log(`≡ƒÆ│ Payment:      UPI QR, Cards, NetBanking, Wallets`);
 
     if (!config.headless) {
       console.log('\nKeeping live Chrome window open for 90 seconds so you can view and complete payment...');
@@ -862,7 +862,7 @@ async function runLiveRedBus() {
     }
   } catch (err) {
     if (!err.message || !err.message.includes('Target page, context or browser has been closed')) {
-      console.error('❌ Error during RedBus live automation:', err.message);
+      console.error('Γ¥î Error during RedBus live automation:', err.message);
     }
     if (browser && browser.isConnected()) await browser.close().catch(() => {});
   }
